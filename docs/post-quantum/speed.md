@@ -90,14 +90,15 @@ This is a general guide. Models vary, so check yours with the commands above.
 | AMD Ryzen 5000 mini PC | No | Built in, Radeon | Let the tool compare |
 | Intel N100 mini PC | No | Built in, slow | Use another computer |
 
-We have times for only two computers of this kind:
+We have times for only three computers of this kind:
 
 | Computer | GPU | CPU, all cores |
 | --- | --- | --- |
 | NUC 14, Core Ultra 7 155H with Arc graphics (library's docs) | **1.4 h** | 7.7 h |
 | Laptop, Core i7-13700H with Iris Xe graphics (our test) | **4.6 h** | 6.4 h |
+| NUC 8, Core i5-8259U with Iris Plus 655 graphics (our test) | 17 h, with an earlier version of the tool | **10 h** |
 
-These are estimates worked out from smaller builds.
+The NUC 8 graphics time is from a full key. The others are estimates worked out from smaller builds. For guesses about other old or small computers, see [the time table](plan.md#choose-a-computer).
 
 ## Before a long build
 

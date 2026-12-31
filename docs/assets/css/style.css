@@ -15,3 +15,15 @@
 /* Wide pictures scroll sideways on a phone instead of shrinking until they cannot be read. */
 .wide-picture { overflow-x: auto; }
 .wide-picture img { min-width: 900px; width: 100%; max-width: none; }
+
+/* "Will I finish in time?" calculator */
+#pq-calculator { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem 1rem; margin: .8rem 0; }
+#pq-calculator label { display: flex; flex-direction: column; gap: .2rem; font-weight: 700; }
+#pq-calculator label[hidden] { display: none; }
+#pq-calculator select, #pq-calculator input:not([type="checkbox"]) { width: 100%; padding: .4rem .5rem; font: inherit; font-weight: 400; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light); border-radius: .2rem; }
+#pq-calculator option, #pq-calculator optgroup { color: var(--md-default-fg-color); background: var(--md-default-bg-color); }
+#pq-calculator .pqc-check { flex-direction: row; align-items: center; grid-column: 1 / -1; }
+#pqc-result { grid-column: 1 / -1; padding: .6rem .8rem; border-left: .25rem solid #006699; background: var(--md-code-bg-color); }
+#pqc-result.pqc-ok { border-color: #009999; }
+#pqc-result.pqc-tight { border-color: #e0a800; }
+#pqc-result.pqc-late { border-color: #ea700d; }

@@ -31,6 +31,8 @@ plugins:
   - search
 extra_css:
   - assets/css/style.css
+extra_javascript:
+  - assets/js/calculator.js
 markdown_extensions:
   - admonition
   - attr_list

@@ -65,11 +65,26 @@ If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **
 | 2x AMD EPYC 7742 server (128 cores), CPU only | 32 min | 5 h 20 min | 44 |
 | AMD Ryzen 7 7700X, CPU only (tool's docs) | 1.7 h | 17 h | 14 |
 | NUC 14 mini PC, built-in Intel Arc graphics (library's docs) | 1.4 h | 14 h | 16 |
+| Laptop, Intel Core i7-13700H, CPU only (our short test) | 6.4 h | 2.7 days | 3 |
 | NUC 14 mini PC, CPU only (library's docs) | 7.7 h | 3.2 days | 3 |
+| NUC 8 mini PC, Core i5-8259U, CPU only (our short test) | 10 h | 4.2 days | 2 |
+| NUC 10 mini PC, Core i7 with 6 cores, CPU only † | 8 h | 3.3 days | 3 |
+| NUC 7 mini PC, Core i5 with 2 cores, CPU only † | 20 h | 8 days | 1 |
+| Intel N100 mini PC, CPU only † | 20 h | 8 days | 1 |
+| Raspberry Pi 5 † | 2 to 3 days | 3 to 4 weeks | Less than 1 |
+| Raspberry Pi 4 † | 4 to 7 days | 6 to 10 weeks | Less than 1 |
 
 \* Measured in December 2026 with an earlier version of the tool, which used the graphics card differently. Times with the current version may differ. Your other parts matter too: the 4090 probably won here because it was in a computer with a faster processor.
 
+† **A rough guess, not a measurement.** We worked it out from the NUC 8 and the type of processor. The real time could be very different, so trust the estimate the tool shows you.
+
+**A Raspberry Pi is a poor choice.** It has to run for days without stopping, and if it stops you start that key again. Borrow a faster computer if you can. If you must use one, it needs a 64-bit system, good cooling, and the tool's `linux-arm64` download.
+
 !!! example "Will I finish in time?"
+    <div id="pq-calculator"></div>
+
+    **Mainnet keys need the final version of the tool**, which is not out yet. Set **Start** to the day you expect to begin. This is only an estimate. It runs in your browser and sends nothing anywhere. To work it out yourself:
+
     **Days needed = keys × minutes per key ÷ 1440**
 
     For example, 20 keys on a NUC 14 with its built-in graphics: 20 × 86 ÷ 1440 = **1.2 days**. On its CPU: 20 × 462 ÷ 1440 = **6.4 days**. With `--build-twice`, double it.
