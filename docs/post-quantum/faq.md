@@ -53,4 +53,4 @@
 - Registration: [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483). Closing it: [EIP-8588](https://eips.ethereum.org/EIPS/eip-8588)
 - Leaves: [ERC-8570 draft](https://github.com/ethereum/ERCs/pull/2401). Mnemonics: [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517)
 - Tool: [ethstaker-deposit-cli docs](https://deposit-cli.ethstaker.cc/)
-- Advice from the EthStaker team
+- Advice from Yorick (EthStaker)

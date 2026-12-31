@@ -2,6 +2,8 @@
 
 A step-by-step guide, for Linux and Windows, to making and registering post-quantum (PQ) validator keys before Ethereum's Izar upgrade.
 
+Created by **Yorick** (EthStaker) and **Ken Smith** ([NextBlock Solutions](https://nextblock.solutions)).
+
 **Status: draft.** The tools and dates are not final. Do not use it for mainnet yet.
 
 Read it at **<https://htimsk.github.io/pq-staking-guide/>**. The tabs and copy buttons only work there, not in GitHub's file view.

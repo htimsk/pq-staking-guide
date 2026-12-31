@@ -1,5 +1,7 @@
 site_name: Post-Quantum Guide for Solo Stakers
 site_url: https://htimsk.github.io/pq-staking-guide/
+site_author: Yorick (EthStaker) and Ken Smith (NextBlock Solutions)
+copyright: Created by Yorick (EthStaker) and Ken Smith (NextBlock Solutions)
 repo_url: https://github.com/htimsk/pq-staking-guide
 repo_name: htimsk/pq-staking-guide
 edit_uri: edit/main/docs/
