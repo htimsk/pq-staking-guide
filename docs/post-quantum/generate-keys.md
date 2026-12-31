@@ -57,6 +57,8 @@ One command makes your PQ key **and** the registration file. This page covers **
     .\deposit.exe pq-registration --chain hoodi
     ```
 
+Not sure which one to use? See [Get the best speed](speed.md).
+
 ## Answer the questions
 
 This list comes from the tool's current code. The order and wording may differ a little in your version.

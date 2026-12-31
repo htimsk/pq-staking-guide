@@ -45,6 +45,8 @@ If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **
 
 ## Choose a computer
 
+**Use a graphics card (GPU) if you can.** For NUCs, mini PCs and settings, see [Get the best speed](speed.md).
+
 | Hardware | 1 key | 10 keys | Keys per day |
 | --- | --- | --- | --- |
 | NVIDIA RTX 4090 * | 5 min | 48 min | 300 |
@@ -53,14 +55,15 @@ If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **
 | Laptop, Intel Iris Xe graphics * | 4.5 h | 1.9 days | 5 |
 | 2x AMD EPYC 7742 server (128 cores), CPU only | 32 min | 5 h 20 min | 44 |
 | AMD Ryzen 7 7700X, CPU only (tool's docs) | 1.7 h | 17 h | 14 |
-| Intel NUC mini PC, CPU only (developer call) | 3 h | 1.3 days | 8 |
+| NUC 14 mini PC, built-in Intel Arc graphics (library's docs) | 1.4 h | 14 h | 16 |
+| NUC 14 mini PC, CPU only (library's docs) | 7.7 h | 3.2 days | 3 |
 
 \* Measured in December 2026 with an earlier version of the tool, which used the graphics card differently. Times with the current version may differ. Your other parts matter too: the 4090 probably won here because it was in a computer with a faster processor.
 
 !!! example "Will I finish in time?"
     **Days needed = keys × minutes per key ÷ 1440**
 
-    For example, 20 keys on a NUC: 20 × 180 ÷ 1440 = **2.5 days**. With `--build-twice`, double it: **5 days**.
+    For example, 20 keys on a NUC 14 with its built-in graphics: 20 × 86 ÷ 1440 = **1.2 days**. On its CPU: 20 × 462 ÷ 1440 = **6.4 days**. With `--build-twice`, double it.
 
     Count only the validators you **register**. Validators you merge need no key. Then leave at least a few spare days before the [target date](../index.md#when-does-it-happen), because a build that is interrupted loses the key it was working on.
 

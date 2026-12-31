@@ -53,5 +53,6 @@ nav:
   - "Step 5: Register": post-quantum/register.md
   - More help:
     - Set a withdrawal address (0x00): post-quantum/withdrawal-address.md
+    - Get the best speed: post-quantum/speed.md
     - Several validators: post-quantum/multiple-validators.md
     - FAQ: post-quantum/faq.md
