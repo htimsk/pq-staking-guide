@@ -59,7 +59,7 @@ One command makes your PQ key **and** the registration file. This page covers **
     .\deposit.exe pq-registration --chain hoodi
     ```
 
-Not sure which one to use? See [Get the best speed](speed.md).
+Not sure which one to use? See [Get the best leanXMSS key generation speed](speed.md).
 
 ## Answer the questions
 

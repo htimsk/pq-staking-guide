@@ -53,6 +53,6 @@ nav:
   - "Step 5: Protect your files": post-quantum/protect-files.md
   - "Step 6: Pre-register (coming)": post-quantum/register.md
   - More help:
-    - Get the best speed: post-quantum/speed.md
+    - Get the best leanXMSS key generation speed: post-quantum/speed.md
     - Several validators: post-quantum/multiple-validators.md
     - FAQ: post-quantum/faq.md

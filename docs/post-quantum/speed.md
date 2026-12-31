@@ -1,4 +1,4 @@
-# Get the best speed
+# Get the best leanXMSS key generation speed
 
 The tool already picks good settings, so most people have **one choice to make: GPU or CPU**.
 

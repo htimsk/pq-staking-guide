@@ -54,7 +54,7 @@ If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **
 
 ## Choose a computer
 
-**Use a graphics card (GPU) if you can.** For NUCs, mini PCs and settings, see [Get the best speed](speed.md).
+**Use a graphics card (GPU) if you can.** For NUCs, mini PCs and settings, see [Get the best leanXMSS key generation speed](speed.md).
 
 | Hardware | 1 key | 10 keys | Keys per day |
 | --- | --- | --- | --- |
