@@ -5,6 +5,8 @@
 
     Your **signing protection file** is the list of used leaves. **It is the only thing that prevents this.**
 
+![Four-panel cartoon: my key has 4.3 billion one-time signatures. So you will never use one twice, right? You imported the signing protection file, right?](img/meme-leaf.svg){ width="560" }
+
 ## Know your files
 
 | File | Folder | What it is | Secret? |

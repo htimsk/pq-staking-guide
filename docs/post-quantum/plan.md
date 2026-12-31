@@ -45,16 +45,26 @@ If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **
 
 ## Choose a computer
 
-| Hardware | Time for one key |
-| --- | --- |
-| NVIDIA RTX 4090 | about 5 minutes * |
-| NVIDIA RTX 5090 | about 6.5 minutes * |
-| Laptop with Intel Iris Xe graphics | about 4.5 hours * |
-| 2x AMD EPYC 7742 server (128 cores), CPU only | 32 minutes |
-| AMD Ryzen 7 7700X, CPU only | about 1.7 hours (from the tool's docs) |
-| Intel NUC, CPU only | about 3 hours (quoted on a developer call) |
+| Hardware | 1 key | 10 keys | Keys per day |
+| --- | --- | --- | --- |
+| NVIDIA RTX 4090 * | 5 min | 48 min | 300 |
+| NVIDIA RTX 5090 * | 6.5 min | 1 h 5 min | 220 |
+| NVIDIA DGX Spark * | 17 min | 2 h 50 min | 85 |
+| Laptop, Intel Iris Xe graphics * | 4.5 h | 1.9 days | 5 |
+| 2x AMD EPYC 7742 server (128 cores), CPU only | 32 min | 5 h 20 min | 44 |
+| AMD Ryzen 7 7700X, CPU only (tool's docs) | 1.7 h | 17 h | 14 |
+| Intel NUC mini PC, CPU only (developer call) | 3 h | 1.3 days | 8 |
 
-\* Measured in December 2026 with an earlier version of the tool. Times with the current version may differ.
+\* Measured in December 2026 with an earlier version of the tool, which used the graphics card differently. Times with the current version may differ. Your other parts matter too: the 4090 probably won here because it was in a computer with a faster processor.
+
+!!! example "Will I finish in time?"
+    **Days needed = keys × minutes per key ÷ 1440**
+
+    For example, 20 keys on a NUC: 20 × 180 ÷ 1440 = **2.5 days**. With `--build-twice`, double it: **5 days**.
+
+    Count only the validators you **register**. Validators you merge need no key. Then leave at least a few spare days before the [target date](../index.md#when-does-it-happen), because a build that is interrupted loses the key it was working on.
+
+![Cartoon: a skeleton waits at a computer that is 7% done with key 1 of 10](img/meme-cpu.svg){ width="560" }
 
 The tool measures your computer and shows its own estimate before it starts.
 

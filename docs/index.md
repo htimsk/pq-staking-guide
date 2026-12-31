@@ -34,6 +34,10 @@ Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https:
 
 ## The five steps
 
+It looks complicated. It is really five steps.
+
+![Cartoon: a wild-eyed staker points at a board of notes joined by red string. It's all connected! Just register before Izar. That's it.](post-quantum/img/meme-conspiracy.svg){ width="620" }
+
 1. **[Make your plan](post-quantum/plan.md).** Check your validator and decide whether to register or merge.
 2. **[Install the tool](post-quantum/install.md)** on Linux or Windows.
 3. **[Make your keys](post-quantum/generate-keys.md).** This takes minutes on a graphics card (GPU), or hours on a processor (CPU).

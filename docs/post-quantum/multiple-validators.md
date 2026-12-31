@@ -26,7 +26,47 @@ This makes keys for **3 validators**, starting from index `0`. Change the `3` to
     .\deposit.exe pq-registration --chain hoodi --start_index 0 --num_keys 3 --use-gpu
     ```
 
-Keys are made one after another, so three take three times as long.
+Keys are made one after another, so three take three times as long. See [how long yours will take](plan.md#choose-a-computer).
+
+### Share the work between graphics cards or computers
+
+The tool uses **one graphics card**, even if you have more. To go faster, run it once per card or per computer, and give each run **different index numbers**.
+
+!!! danger "Never let two runs share an index"
+    Two copies of the same key can sign with the same leaf. Write down which run makes which numbers before you start.
+
+**With several computers**, for 6 validators: use `--start_index 0 --num_keys 3` on the first, and `--start_index 3 --num_keys 3` on the second.
+
+??? tip "Advanced: several graphics cards in one Linux computer"
+    This tip comes from the EthStaker community. **We have not tested it.** It needs the package `mesa-vulkan-drivers`, also with NVIDIA cards.
+
+    List your cards and their PCI addresses:
+
+    ```sh
+    MESA_VK_DEVICE_SELECT=list vulkaninfo
+    ```
+
+    Make a folder for each card:
+
+    ```sh
+    mkdir -p card1 card2
+    ```
+
+    Start the first card. Replace `0000_10_00_0` with its address, written with `_` in place of `:` and `.`:
+
+    ```sh
+    DRI_PRIME='pci-0000_10_00_0!' ./deposit pq-registration --chain hoodi --start_index 0 --num_keys 3 --folder card1 --use-gpu
+    ```
+
+    Open a **second terminal** in the same folder and start the other card, with its own address:
+
+    ```sh
+    DRI_PRIME='pci-0000_20_00_0!' ./deposit pq-registration --chain hoodi --start_index 3 --num_keys 3 --folder card2 --use-gpu
+    ```
+
+    The `!` hides the other cards from that run. Keep the quotes. Check that each run names the card you expect. If the cards are the same model, check that both are busy, for example with `nvidia-smi`.
+
+    We do not know of a way to do this on Windows. Use a second computer instead.
 
 ## Merge into one
 
