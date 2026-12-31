@@ -11,3 +11,7 @@
   border-radius: 8px;
   padding: 10px 10px 0;
 }
+
+/* Wide pictures scroll sideways on a phone instead of shrinking until they cannot be read. */
+.wide-picture { overflow-x: auto; }
+.wide-picture img { min-width: 900px; width: 100%; max-width: none; }

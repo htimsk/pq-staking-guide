@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Get your validator ready for post-quantum Ethereum
 
 *Created by **Yorick** (EthStaker) and **Ken Smith** ([NextBlock Solutions](https://nextblock.solutions))*
@@ -21,7 +26,11 @@ The switch happens at an upgrade called **Izar**. Before then, every validator m
 
 ## When does it happen?
 
-![Timeline: the PQ registration contract goes live around January 7. Aim to register by January 24. Glamsterdam is January 26. Heze is around January 27. Izar is late January to early February, or later. New stake is possible at Bogotá at the earliest, about 30 days or more after Izar.](post-quantum/img/timeline.svg)
+<div class="wide-picture" markdown>
+
+[![Timeline: the PQ registration contract goes live around January 7. Aim to register by January 24. Glamsterdam is January 26. Heze is around January 27. The PQ registration cutoff may be about 4 days before Izar. Izar is late January to early February, or later. New stake is possible at Bogotá at the earliest, about 30 days or more after Izar.](post-quantum/img/timeline.svg)](post-quantum/img/timeline.svg)
+
+</div>
 
 **Only the Glamsterdam date and the January 7 tool change are fixed.** The rest are the fastest dates discussed by the core developers, and could move later.
 
@@ -32,7 +41,7 @@ The switch happens at an upgrade called **Izar**. Before then, every validator m
 | **Jan 24** | **Aim to have your registration sent by this day** | Our suggested target |
 | **Jan 26** | Glamsterdam upgrade. Update your node first | Scheduled |
 | Around Jan 27 | Heze upgrade: the network starts to process registrations | Tentative |
-| About 4 to 5 days before Izar | Registration may close | Not decided |
+| About 4 days before Izar | **PQ registration cutoff.** Later registrations may not count. If Izar comes at the end of January, this could be as early as January 27 | Under discussion. Plan as if it will happen |
 | Late Jan to early Feb, or later | **Izar: validators switch to PQ keys.** No new stake from here | Not decided |
 | About 30 days or more after Izar | **Bogotá: new stake possible again, at the earliest.** Developers aim for late March to early April | Proposed |
 
