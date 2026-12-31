@@ -38,8 +38,14 @@ Quantum computers are still a future risk. AI-assisted attacks on elliptic curve
 
 ## Money and timing
 
-??? question "Will I lose my ETH if I miss the deadline?"
-    With a withdrawal address (`0x01` or `0x02`), no. Your validator is exited and the ETH goes to that address, but you stop earning. With `0x00`, you might.
+???+ question "Will I lose my ETH if I miss the deadline?"
+    **YES, if you are a `0x00` validator.**{ .answer-yes } Your ETH is locked at Izar, you cannot set a withdrawal address after that, and no rescue is promised.
+
+    **Take action now:** [set a withdrawal address](withdrawal-address.md) before Izar. You can do it today, and you need the mnemonic you made the validator with. Exiting is not enough on its own. If you lost that mnemonic, ask for help in the [EthStaker Discord](https://dsc.gg/ethstaker) now.
+
+    **NO, if you are a `0x01` or `0x02` validator.**{ .answer-no } Your funds are safu. Your validator is exited and your ETH goes to your withdrawal address, about 9 days after Izar plus the payout sweep. You only stop earning.
+
+    Not sure which one you are? [Check here](plan.md#check-your-withdrawal-address).
 
 ??? question "Can I start a new validator now?"
     Be very careful. It must be active **and** registered before Izar. From January 7, the tool stops making mainnet deposits by default for this reason. After Izar, new stake will not be possible until the **Bogotá** upgrade at the earliest, about 30 days or more later. It needs a new deposit contract, which is proposed for Bogotá but not final.

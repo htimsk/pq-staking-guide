@@ -27,3 +27,9 @@
 #pqc-result.pqc-ok { border-color: #009999; }
 #pqc-result.pqc-tight { border-color: #e0a800; }
 #pqc-result.pqc-late { border-color: #ea700d; }
+
+/* Yes and no answers in the FAQ, readable in both themes */
+.md-typeset .answer-yes, .md-typeset .answer-yes code { color: #c62828; }
+.md-typeset .answer-no, .md-typeset .answer-no code { color: #00796b; }
+[data-md-color-scheme="slate"] .md-typeset .answer-yes, [data-md-color-scheme="slate"] .md-typeset .answer-yes code { color: #ff6b6b; }
+[data-md-color-scheme="slate"] .md-typeset .answer-no, [data-md-color-scheme="slate"] .md-typeset .answer-no code { color: #3ecfb2; }
