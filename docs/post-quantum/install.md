@@ -1,0 +1,208 @@
+# Step 2: Install the tool
+
+You will install **ethstaker-deposit-cli**, the program that makes the keys. Pick your system once and the whole guide follows it.
+
+Every command has a **copy button** at the right of its box. Run the commands one at a time, in order.
+
+!!! danger "This version is for practice only"
+    `v2.0.0-dev` is a test version. **Keys made with it will not match the final version**, because the way keys are made has changed since. Use it on Hoodi to learn the steps, then throw those keys away.
+
+    For mainnet, wait for the final release on the [releases page](https://github.com/ethstaker/ethstaker-deposit-cli/releases). This page will be updated.
+
+## Open a terminal
+
+=== "Linux"
+
+    Press **Ctrl+Alt+T**, or open **Terminal** from your applications.
+
+=== "Windows"
+
+    Press the **Windows key**, type `PowerShell`, and press **Enter**.
+
+    Use normal Windows PowerShell, **not WSL**. The graphics card does not work for this in WSL.
+
+## Download it
+
+=== "Linux"
+
+    Make a folder:
+
+    ```sh
+    mkdir -p ~/pq-keys
+    ```
+
+    Go into it:
+
+    ```sh
+    cd ~/pq-keys
+    ```
+
+    Download the program:
+
+    ```sh
+    curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v2.0.0-dev/ethstaker_deposit-cli-1006268-linux-amd64.tar.gz
+    ```
+
+    Download its checksum:
+
+    ```sh
+    curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v2.0.0-dev/ethstaker_deposit-cli-1006268-linux-amd64.tar.gz.sha256
+    ```
+
+    These are for Intel and AMD computers.
+
+=== "Windows"
+
+    Make a folder:
+
+    ```powershell
+    New-Item -ItemType Directory -Force "$HOME\pq-keys"
+    ```
+
+    Go into it:
+
+    ```powershell
+    Set-Location "$HOME\pq-keys"
+    ```
+
+    Download the program:
+
+    ```powershell
+    curl.exe -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v2.0.0-dev/ethstaker_deposit-cli-1006268-windows-amd64.zip
+    ```
+
+    Download its checksum:
+
+    ```powershell
+    curl.exe -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v2.0.0-dev/ethstaker_deposit-cli-1006268-windows-amd64.zip.sha256
+    ```
+
+## Check the download
+
+This checks that the file arrived complete and unchanged.
+
+=== "Linux"
+
+    ```sh
+    echo "$(cat ethstaker_deposit-cli-1006268-linux-amd64.tar.gz.sha256)  ethstaker_deposit-cli-1006268-linux-amd64.tar.gz" | sha256sum -c
+    ```
+
+    You should see:
+
+    ``` { .text .no-copy }
+    ethstaker_deposit-cli-1006268-linux-amd64.tar.gz: OK
+    ```
+
+=== "Windows"
+
+    ```powershell
+    (Get-FileHash .\ethstaker_deposit-cli-1006268-windows-amd64.zip).Hash -eq (Get-Content .\ethstaker_deposit-cli-1006268-windows-amd64.zip.sha256).Trim()
+    ```
+
+    You should see:
+
+    ``` { .text .no-copy }
+    True
+    ```
+
+**If you see anything else, stop.** Delete both files and download them again.
+
+??? tip "Stronger check, recommended for mainnet"
+    The checksum comes from the same place as the file. To prove that EthStaker's own build system made the file, install the [GitHub CLI](https://cli.github.com/), sign in with `gh auth login`, and run:
+
+    === "Linux"
+
+        ```sh
+        gh attestation verify ethstaker_deposit-cli-1006268-linux-amd64.tar.gz --repo ethstaker/ethstaker-deposit-cli
+        ```
+
+    === "Windows"
+
+        ```powershell
+        gh attestation verify ethstaker_deposit-cli-1006268-windows-amd64.zip --repo ethstaker/ethstaker-deposit-cli
+        ```
+
+    Continue only if it says **Verification succeeded**.
+
+## Unpack it
+
+=== "Linux"
+
+    Unpack the file:
+
+    ```sh
+    tar xzf ethstaker_deposit-cli-1006268-linux-amd64.tar.gz
+    ```
+
+    Go into the new folder:
+
+    ```sh
+    cd ethstaker_deposit-cli-1006268-linux-amd64
+    ```
+
+    Check that it runs:
+
+    ```sh
+    ./deposit --version
+    ```
+
+=== "Windows"
+
+    Unpack the file:
+
+    ```powershell
+    Expand-Archive .\ethstaker_deposit-cli-1006268-windows-amd64.zip -DestinationPath .
+    ```
+
+    Go into the new folder:
+
+    ```powershell
+    Set-Location .\ethstaker_deposit-cli-1006268-windows-amd64
+    ```
+
+    Check that it runs:
+
+    ```powershell
+    .\deposit.exe --version
+    ```
+
+You should see `version 2.0.0-dev`.
+
+## Set up your graphics card
+
+Skip this if you will use only the CPU.
+
+=== "Linux"
+
+    **NVIDIA:** the tool needs the Vulkan part of the driver. A desktop usually has it already. To check, install the test program (Ubuntu or Debian):
+
+    ```sh
+    sudo apt install vulkan-tools
+    ```
+
+    List your graphics cards:
+
+    ```sh
+    vulkaninfo --summary
+    ```
+
+    Your card's name should be in the list. `llvmpipe` is not a graphics card.
+
+    **AMD or Intel:** install the driver:
+
+    ```sh
+    sudo apt install mesa-vulkan-drivers
+    ```
+
+    ??? question "My NVIDIA card is not in the list"
+        - Restart the computer, especially after a driver update.
+        - On Ubuntu Server, the Vulkan files are often missing. Find your driver version with `nvidia-smi`, then install `libvulkan1` and `libnvidia-gl-<version>`, for example `libnvidia-gl-580-server`.
+        - On Debian, install `nvidia-vulkan-icd`.
+        - Connected with `ssh -X`? Connect again without `-X`.
+        - Docker does not work with the graphics card. Run the tool directly.
+
+=== "Windows"
+
+    Install the normal driver from [NVIDIA](https://www.nvidia.com/drivers), [AMD](https://www.amd.com/support) or [Intel](https://www.intel.com/content/www/us/en/download-center/home.html), then restart. There is nothing else to set up.
+
+**Next: [Step 3: Make your keys](generate-keys.md)**

@@ -1,0 +1,55 @@
+site_name: Post-Quantum Guide for Solo Stakers
+site_url: https://htimsk.github.io/pq-staking-guide/
+repo_url: https://github.com/htimsk/pq-staking-guide
+repo_name: htimsk/pq-staking-guide
+edit_uri: edit/main/docs/
+theme:
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - search.highlight
+    - content.action.edit
+    - content.code.copy
+    - content.tabs.link
+    - navigation.footer
+    - navigation.expand
+plugins:
+  - search
+extra_css:
+  - assets/css/style.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+nav:
+  - Start here: index.md
+  - "Step 1: Make your plan": post-quantum/plan.md
+  - "Step 2: Install the tool": post-quantum/install.md
+  - "Step 3: Make your keys": post-quantum/generate-keys.md
+  - "Step 4: Protect your files": post-quantum/protect-files.md
+  - "Step 5: Register": post-quantum/register.md
+  - More help:
+    - Set a withdrawal address (0x00): post-quantum/withdrawal-address.md
+    - Several validators: post-quantum/multiple-validators.md
+    - FAQ: post-quantum/faq.md

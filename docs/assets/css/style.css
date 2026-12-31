@@ -1,0 +1,6 @@
+.md-header { background-color: #14151a; color: #fff; }
+.md-typeset .tabbed-set { border: .05rem solid var(--md-code-bg-color); padding: 0.5rem 1rem 0 1rem; }
+/* Keep the copy button visible, not only on hover */
+.md-typeset .md-clipboard, .md-typeset .md-code__button { color: var(--md-default-fg-color--light); opacity: 1; }
+/* Long commands scroll under the button: give it a solid background */
+.md-typeset .md-code__nav, .md-typeset .md-clipboard { background-color: var(--md-code-bg-color); border-radius: .2rem; }

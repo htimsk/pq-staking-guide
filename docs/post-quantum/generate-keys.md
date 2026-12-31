@@ -1,0 +1,113 @@
+# Step 3: Make your keys
+
+One command makes your PQ key **and** the registration file. This page covers **one validator**. For more, see [Several validators](multiple-validators.md).
+
+## Before you start
+
+- [ ] Your terminal is still in the folder from [Step 2](install.md)
+- [ ] The computer is plugged in and will not go to sleep
+- [ ] You have the notes from [Step 1](plan.md)
+- [ ] **Mainnet only:** the computer is offline. Turn off Wi-Fi and unplug the network cable
+
+!!! danger "Never practice with your mainnet mnemonic"
+    For Hoodi, use your Hoodi validator's mnemonic, or make a throwaway one:
+
+    === "Linux"
+
+        ```sh
+        ./deposit generate-mnemonic
+        ```
+
+    === "Windows"
+
+        ```powershell
+        .\deposit.exe generate-mnemonic
+        ```
+
+## Practice on Hoodi
+
+=== "Linux"
+
+    **With a graphics card:**
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --use-gpu
+    ```
+
+    **Without one:**
+
+    ```sh
+    ./deposit pq-registration --chain hoodi
+    ```
+
+=== "Windows"
+
+    **With a graphics card:**
+
+    ```powershell
+    .\deposit.exe pq-registration --chain hoodi --use-gpu
+    ```
+
+    **Without one:**
+
+    ```powershell
+    .\deposit.exe pq-registration --chain hoodi
+    ```
+
+## Answer the questions
+
+The order may differ a little between versions.
+
+| Question | Answer for one validator |
+| --- | --- |
+| Language | Press **Enter** for English |
+| Role to register | `validator` |
+| Mnemonic | Type your words, with spaces between them. You type them twice |
+| Starting account index | `0` for your first validator, `1` for your second, and so on |
+| How many PQ registrations | `1` |
+| Sweep threshold | `none`, or your number from Step 1 |
+| Public key to consolidate into | `none` |
+| Keystore password | Choose a strong password and **write it down** |
+
+!!! warning "Do not put your mnemonic in the command"
+    Wait for the tool to ask. Anything typed in the command itself is saved in your terminal's history.
+
+## Wait
+
+The tool times your computer, shows an estimate, then shows its progress. **It cannot be paused.** If it stops, start again from the beginning.
+
+When it finishes you see **Success!** and a warning about used leaves. [Step 4](protect-files.md) explains that warning.
+
+## Check that it made the key for the right validator
+
+Open the `pq_registration_data-….json` file in the `pq_registrations` folder. Its `bls_pubkey` must be **your validator's public key**. If it is not, you used the wrong mnemonic or index. Do not submit it.
+
+## Make your mainnet keys
+
+!!! danger "Wait for the final release"
+    Do this only once the final version is out and this guide says it is ready.
+
+It is the same command with `mainnet`. We suggest adding `--build-twice`, which makes the key twice and compares the two. It takes twice as long, but catches errors from bad memory or an overheating computer.
+
+=== "Linux"
+
+    ```sh
+    ./deposit pq-registration --chain mainnet --use-gpu --build-twice
+    ```
+
+=== "Windows"
+
+    ```powershell
+    .\deposit.exe pq-registration --chain mainnet --use-gpu --build-twice
+    ```
+
+No graphics card? Remove `--use-gpu`.
+
+??? question "Something went wrong"
+    - **"No GPU found":** go back to [Set up your graphics card](install.md#set-up-your-graphics-card), or remove `--use-gpu`.
+    - **It chose the wrong graphics card:** if it names the graphics built into your processor, the driver for your main card is missing.
+    - **It says a key already exists for that index:** you already made this key in this folder. Do not make it again; use the files you have.
+    - **`--build-twice` says the two differ:** do not trust this computer for keys. Use another one.
+    - **I want to keep using the computer:** on a CPU build, add `--max-threads 4` to use only 4 threads. It takes longer.
+
+**Next: [Step 4: Protect your files](protect-files.md)**

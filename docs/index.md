@@ -1,0 +1,52 @@
+# Get your validator ready for post-quantum Ethereum
+
+!!! danger "Draft: do not use this for mainnet yet"
+    The final tools are not released and the dates are not final. For now, read the plan and practice on the Hoodi testnet.
+    Last checked: **December 31, 2026**.
+
+Ethereum is replacing the keys validators sign with. Today's BLS keys could one day be broken by a quantum computer. The new **post-quantum (PQ) keys** are built to resist that.
+
+The switch happens at an upgrade called **Izar**. Before then, every validator must either **register a PQ key** or **ask to be merged into a validator that has one**.
+
+!!! warning "What happens if I do nothing?"
+    Your validator is **exited at Izar** and its ETH is sent to your withdrawal address. You stop earning, and new stake is not expected to be possible until a later upgrade.
+
+    **If you never set a withdrawal address (a `0x00` validator), act now.** You cannot register, you cannot set an address after Izar, and no rescue is promised. See [Set a withdrawal address](post-quantum/withdrawal-address.md).
+
+## When does it happen?
+
+**Only the Glamsterdam date and the January 7 tool change are fixed.** The rest are the fastest dates discussed by the core developers, and could move later.
+
+| Date | What happens | Status |
+| --- | --- | --- |
+| **Jan 7, 2027** | `ethstaker-deposit-cli` stops making new mainnet deposits | Set in the current code |
+| Around Jan 7 | The registration contract goes live | Tentative |
+| **Jan 24** | **Aim to have your registration sent by this day** | Our suggested target |
+| **Jan 26** | Glamsterdam upgrade. Update your node first | Scheduled |
+| Around Jan 27 | Heze upgrade: the network starts to process registrations | Tentative |
+| About 4 to 5 days before Izar | Registration may close | Not decided |
+| Late Jan to early Feb, or later | **Izar: validators switch to PQ keys** | Not decided |
+
+Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https://pq.ethereum.org/updates/) for the latest dates.
+
+!!! danger "Do not deposit or top up close to Izar"
+    ETH sent to a validator from the last block before Izar onwards should be treated as **lost**. The latest draft may refund some deposits, but do not rely on it. Leave weeks, not days.
+
+## The five steps
+
+1. **[Make your plan](post-quantum/plan.md).** Check your validator and decide whether to register or merge.
+2. **[Install the tool](post-quantum/install.md)** on Linux or Windows.
+3. **[Make your keys](post-quantum/generate-keys.md).** This takes minutes on a graphics card (GPU), or hours on a processor (CPU).
+4. **[Protect your files](post-quantum/protect-files.md).** One of them keeps your key safe. Do not skip this.
+5. **[Register](post-quantum/register.md)** from your withdrawal address, then check that it worked.
+
+!!! tip "Practice on Hoodi first"
+    This is moving fast. Do every step on the Hoodi testnet, write down what you did, then follow the same notes on mainnet.
+
+## Stay safe
+
+- **Nobody needs your mnemonic.** EthStaker, client teams and support staff will never ask for it.
+- You are registering **validator** keys. Ignore anyone who asks you to "migrate" or "register" your **wallet**.
+- Type links yourself or use the ones in this guide. Expect scams.
+
+Stuck? Ask in the [EthStaker Discord](https://dsc.gg/ethstaker). There are no stupid questions.

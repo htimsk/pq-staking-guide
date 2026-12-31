@@ -1,0 +1,56 @@
+# FAQ
+
+## Keys and mnemonics
+
+??? question "Are all my validator keys linked to one mnemonic?"
+    Usually, yes. The tool makes every validator key from one mnemonic and a number: 0, 1, 2 and so on. The keystore files can be made again from the mnemonic, so the mnemonic is the backup that matters most. If you ran `new-mnemonic` more than once, you have more than one.
+
+??? question "Should I use the same mnemonic for my PQ keys?"
+    You can, and it is the simplest choice. The PQ keys use a separate branch, so your BLS keys do not change. A new mnemonic is fine too, if you back up both. Never use a wallet's mnemonic.
+
+??? question "I lost my validator mnemonic. Can I still register?"
+    Yes, if you control the **withdrawal address**. Make the PQ key from a new mnemonic, and give the tool your validator's public key with `--bls_pubkeys`. If your validator is still `0x00` and the mnemonic is lost, ask for help in the [EthStaker Discord](https://dsc.gg/ethstaker) now.
+
+??? question "Do my BLS keys stop working?"
+    Not until Izar. Keep your validator running as normal until then.
+
+## Signatures
+
+??? question "How many times can a PQ key sign?"
+    About 4.3 billion times (2^32). Each epoch gets its own group of 16 leaves, so a validator key lasts about **3,266 years** with today's 12-second slots.
+
+??? question "Should I save some signatures for the end, such as my exit?"
+    No. The draft standard already sets aside one leaf for your voluntary exit. The danger is not running out of leaves. It is **using one twice**. See [Protect your files](protect-files.md).
+
+??? question "What happens if a leaf is used twice?"
+    Others may be able to forge your signature at that leaf. The rest of the key stays safe. Two uses are still very hard to exploit, but three or more make it cheap. Treat the key as weakened, and ask for help replacing it.
+
+## Money and timing
+
+??? question "Will I lose my ETH if I miss the deadline?"
+    With a withdrawal address (`0x01` or `0x02`), no. Your validator is exited and the ETH goes to that address, but you stop earning. With `0x00`, you might.
+
+??? question "Can I start a new validator now?"
+    Be very careful. It must be active **and** registered before Izar. From January 7, the tool stops making mainnet deposits by default for this reason.
+
+??? question "What does registering cost?"
+    Only gas. There is no fee, and you never send ETH with a registration.
+
+## Other setups
+
+??? question "I use Rocket Pool. Does this guide apply?"
+    Not directly. A registration must be sent from the withdrawal address, and yours is a minipool or megapool contract. Wait for instructions from Rocket Pool.
+
+??? question "I use Wagyu Key Gen."
+    An update is planned, probably shortly after the command-line tool and Staker Console are ready.
+
+??? question "I run many validators for a business."
+    This guide is for home stakers. Test your own process on Hoodi early, and ask EthStaker for help.
+
+## Sources
+
+- Dates and plans: [Forkcast](https://forkcast.org/upgrade/izar), [pq.ethereum.org](https://pq.ethereum.org/updates/)
+- Registration: [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483). Closing it: [EIP-8588](https://eips.ethereum.org/EIPS/eip-8588)
+- Leaves: [ERC-8570 draft](https://github.com/ethereum/ERCs/pull/2401). Mnemonics: [ERC-8517](https://eips.ethereum.org/EIPS/eip-8517)
+- Tool: [ethstaker-deposit-cli docs](https://deposit-cli.ethstaker.cc/)
+- Advice from Yorick (EthStaker)
