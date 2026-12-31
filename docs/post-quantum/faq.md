@@ -34,7 +34,7 @@ Quantum computers are still a future risk. AI-assisted attacks on elliptic curve
     No. The draft standard already sets aside one leaf for your voluntary exit. The danger is not running out of leaves. It is **using one twice**. See [Protect your files](protect-files.md).
 
 ??? question "What happens if a leaf is used twice?"
-    Others may be able to forge your signature at that leaf. The rest of the key stays safe. Two uses are still very hard to exploit, but three or more make it cheap. Treat the key as weakened, and ask for help replacing it. See [the table in Step 5](protect-files.md).
+    Others may be able to forge your signature at that leaf. The rest of the key stays safe. Two uses are still very hard to exploit, but three or more make it cheap. Treat the key as weakened, and ask for help replacing it. See [the table in Step 5](protect-files.md#what-happens-if-a-leaf-is-used-twice).
 
 ## Money and timing
 

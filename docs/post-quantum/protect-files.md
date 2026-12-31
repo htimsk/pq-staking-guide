@@ -3,6 +3,10 @@
 !!! danger "The most important rule in this guide"
     A PQ key is made of about 4 billion **one-time** keys, called **leaves**. **The same leaf must never sign two different messages.** If it does, others may be able to forge your signature at that leaf.
 
+    Your **signing protection file** is the list of used leaves. **It is the only thing that prevents this.**
+
+## What happens if a leaf is used twice?
+
 | Different messages signed with the same leaf | What happens |
 | --- | --- |
 | 1 | Safe |
@@ -10,8 +14,6 @@
 | 3 or more | **Forging becomes cheap:** about a month on one computer for three, and hours for four |
 
 Someone could then fake your validator's signature at that leaf, and might be able to get it slashed. The rest of the key and your mnemonic stay secret. See the tool's [leaf reuse page](https://github.com/ethstaker/ethstaker-deposit-cli/blob/main/docs/src/leanxmss_leaf_reuse.md) for the details.
-
-    Your **signing protection file** is the list of used leaves. **It is the only thing that prevents this.**
 
 ![Four-panel cartoon: my key has 4.3 billion one-time signatures. So you will never use one twice, right? You imported the signing protection file, right?](img/meme-leaf.svg){ width="560" }
 
