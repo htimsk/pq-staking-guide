@@ -1,0 +1,66 @@
+# Background: what is changing
+
+Izar changes more than your keys. This page explains two things to know before you start: the new validator sizes, and why your withdrawal address is **not** protected yet.
+
+## New validator sizes
+
+From Izar, you choose **when your validator pays out its rewards**, and how large it can grow.
+
+![Today a 0x01 validator pays out ETH above 32, and a 0x02 validator pays out ETH above 2048. From Izar, each validator has one payout level, from 32 to 8192 ETH, that you choose when you pre-register. In the current draft you cannot change it after Izar.](img/sweep-threshold.svg)
+
+### Today: two fixed levels
+
+| Your validator | How much stake can earn rewards | ETH paid out automatically |
+| --- | --- | --- |
+| `0x01` regular | 32 ETH | Everything above **32 ETH** |
+| `0x02` compounding | Any amount from 32 to 2048 ETH | Only what is above **2048 ETH** |
+
+This is why many home stakers avoided `0x02`. With 96 ETH in one, your rewards stay in the validator and compound. To get them out, you have to send a withdrawal request yourself and wait in a queue.
+
+### From Izar: you choose the level
+
+Each validator gets its own **sweep threshold**: any whole number from **32 to 8192 ETH**. The network regularly pays out ("sweeps") everything above it to your withdrawal address.
+
+For example, you merge three validators into one with 96 ETH:
+
+| Sweep threshold | What happens to your rewards |
+| --- | --- |
+| **96** | They are paid out to you regularly. Your stake stays at 96 ETH |
+| **128** | They compound until you reach 128 ETH. After that, they are paid out |
+| **2048** | They compound until you reach 2048 ETH |
+
+!!! danger "Choose carefully: you cannot change it after Izar"
+    You set the threshold **when you pre-register**. The current draft has no way to change it after Izar. Until registration closes, you can replace it by sending a new registration. A later upgrade might bring a way to change it, but nothing is promised.
+
+    You can still take ETH out by hand with a withdrawal request, as `0x02` validators do today.
+
+**It cannot be lower than your stake.** If you choose 32 but hold 96 ETH, the network raises it to 96. This stops people from using it to skip the exit queue.
+
+### Why is this changing?
+
+- **Fewer validators.** PQ signatures are much larger than today's and cannot be combined as easily, so every validator costs the network more. Raising the limit from 2048 to 8192 ETH lets large stakers run fewer of them ([EIP-8561](https://eips.ethereum.org/EIPS/eip-8561)).
+- **Payouts that suit you.** You can merge and still receive regular rewards ([EIP-8148](https://eips.ethereum.org/EIPS/eip-8148)).
+
+Both are drafts, planned for Izar.
+
+## Your withdrawal address is not post-quantum yet
+
+Your validator uses two separate kinds of key:
+
+| | Validator key | Withdrawal address |
+| --- | --- | --- |
+| What it does | Signs your validator's work | Receives your ETH, and can exit your validator |
+| Today | BLS | ECDSA, like any normal Ethereum wallet |
+| Changes to | **leanXMSS** | **leanSPHINCS** |
+| When | **Izar** | After **Bogotá**, expected late March to early April at the earliest |
+| In this guide? | **Yes** | **No** |
+
+**This guide protects your validator key only.** Until Ethereum supports PQ signatures for accounts, and you upgrade yours, your withdrawal address relies on the older ECDSA signature.
+
+- **Normal wallets** (an "EOA", such as a hardware wallet): Bogotá is planned to let you add a PQ key and switch off the old one ([EIP-8141](https://eips.ethereum.org/EIPS/eip-8141), [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851)). Your wallet will also need to support it.
+- **Smart contract wallets** (such as a Safe): it depends on the wallet. Follow the instructions from its makers.
+- **Your address is meant to stay the same.** That matters, because a validator's withdrawal address can never be changed.
+
+**There is nothing to do yet.** If anyone tells you to "upgrade" your withdrawal wallet to PQ today, treat it as a scam. These plans are drafts, so check again when Bogotá gets close.
+
+**Next: [Step 1: 0x00 validators only](withdrawal-address.md)**, or go straight to **[Step 2: Make your plan](plan.md)**

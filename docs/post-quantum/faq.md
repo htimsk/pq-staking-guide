@@ -17,7 +17,7 @@ Quantum computers are still a future risk. AI-assisted attacks on elliptic curve
     Usually, yes. The tool makes every validator key from one mnemonic and a number: 0, 1, 2 and so on. The keystore files can be made again from the mnemonic, so the mnemonic is the backup that matters most. If you ran `new-mnemonic` more than once, you have more than one.
 
 ??? question "Should I use the same mnemonic for my PQ keys?"
-    You can, and it is the simplest choice. The PQ keys use a separate branch, so your BLS keys do not change. A new mnemonic is fine too, if you back up both. Never use a wallet's mnemonic.
+    You can, and it is the simplest choice. The PQ keys use a separate branch, so your BLS keys do not change. A new mnemonic is fine too, but back it up carefully: after Izar, it is the only one that can restore your validator key. Never use a wallet's mnemonic.
 
 ??? question "I lost my validator mnemonic. Can I still register?"
     Yes, if you control the **withdrawal address**. Make the PQ key from a new mnemonic, and give the tool your validator's public key with `--bls_pubkeys`. If your validator is still `0x00` and the mnemonic is lost, ask for help in the [EthStaker Discord](https://dsc.gg/ethstaker) now.

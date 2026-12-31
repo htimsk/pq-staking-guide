@@ -20,7 +20,9 @@ Ethereum is replacing the keys validators sign with. The main reason is now **ar
 
 Nobody has publicly broken a validator's BLS key. The aim is to switch before anyone can. The new **post-quantum (PQ) keys** use hashes instead of elliptic curves, and are built to resist both AI-found attacks and quantum computers. See [Why the hurry?](post-quantum/faq.md#why-the-hurry)
 
-The switch happens at an upgrade called **Izar**. Before then, every validator must either **register a PQ key** or **ask to be merged into a validator that has one**.
+The switch happens at an upgrade called **Izar**. Before then, every validator must either **register a PQ key** or **be merged into a validator that has one**.
+
+Izar also lets you choose your validator's size and when its rewards are paid out, from 32 to 8192 ETH, instead of today's two fixed levels. See [Background: what is changing](post-quantum/background.md).
 
 !!! warning "What happens if I do nothing?"
     Your validator is **exited at Izar** and its ETH is sent to your withdrawal address. You stop earning, and you cannot simply stake again: **new stake will not be possible until an upgrade called Bogotá, at the earliest**. That is expected about 30 days or more after Izar.
@@ -59,7 +61,7 @@ Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https:
 
 Then everyone makes two decisions. [Step 2](post-quantum/plan.md) helps you with both.
 
-**Decision 1: Consolidate, or not?** Only if you have several validators. If you consolidate (merge) them into one, only the validator you keep needs a PQ key.
+**Decision 1: Consolidate, or not?** Only if you have several validators. If you consolidate (merge) them into one, only the validator you keep needs a PQ key. **You can start merging today**, but there is a queue of about 19 days.
 
 **Decision 2: Pre-register, or not?**
 
@@ -85,6 +87,7 @@ Then everyone makes two decisions. [Step 2](post-quantum/plan.md) helps you with
 ## Stay safe
 
 - **Nobody needs your mnemonic.** EthStaker, client teams and support staff will never ask for it.
+- **Your withdrawal address is not post-quantum yet.** This guide does not change that. It should become possible after the Bogotá upgrade. See [why](post-quantum/background.md#your-withdrawal-address-is-not-post-quantum-yet).
 - You are registering **validator** keys. Ignore anyone who asks you to "migrate" or "register" your **wallet**.
 - Type links yourself or use the ones in this guide. Expect scams.
 

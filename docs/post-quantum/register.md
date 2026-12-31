@@ -20,7 +20,9 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 
 *Coming once the contract is deployed.*
 
-!!! warning "Merging validators? The order matters"
+!!! warning "Merging at Izar? The order matters"
+    This is only for merges you did **not** already do [the normal way](multiple-validators.md#merge-now).
+
     Send the registration of the validator you are **keeping** first. **Wait until the network shows it as registered**, then send the merges. A merge sent too early is ignored, and that validator would be exited at Izar.
 
     Send each merge from the withdrawal address of the validator being **merged away**.

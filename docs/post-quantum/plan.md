@@ -21,8 +21,11 @@ Make sure you can still send a transaction **from that withdrawal address**. Onl
 
 **Only one validator?** Skip to [Decision 2](#pre-register).
 
-- **Consolidate (merge) them into one.** Only the validator you keep needs a PQ key, so this is much less work. It must be registered **first**, then you send the merges. They all happen at once, at Izar.
+- **Consolidate (merge) them into one.** Only the validator you keep needs a PQ key, so this is much less work.
 - **Keep them separate.** Each one needs its own PQ key and its own registration.
+
+!!! tip "Merging? Start now"
+    You do not need to wait for the PQ tools. Merging already works today, but there is a **queue of about 19 days**, and then about 1 more day for the ETH to move. A merge started on December 31 would finish around **January 20**. See [Merge now](multiple-validators.md#merge-now).
 
 See [Several validators](multiple-validators.md) before you choose.
 
@@ -46,11 +49,19 @@ See [Several validators](multiple-validators.md) before you choose.
 
 To exit yourself, see [How to exit a validator](https://docs.ethstaker.org/tutorials/how-to-exit-a-validator/). **If you are not registering, you can stop here.**
 
-## Choose a sweep threshold (optional)
+## Choose your sweep threshold
 
-ETH above the **sweep threshold** is paid out to your withdrawal address. You can choose any whole number from **32 to 8192 ETH**. It takes effect at Izar.
+ETH above the **sweep threshold** is paid out to your withdrawal address. Choose any whole number from **32 to 8192 ETH**. It takes effect at Izar, and in the current draft **you cannot change it after that**.
 
-If you leave it blank, you keep the normal setting: **32 ETH** for `0x01` and **2048 ETH** for `0x02`. Most people with one validator can leave it blank.
+| I want | Set it to |
+| --- | --- |
+| Regular payouts | Your total stake, such as `32`, or `96` after merging three validators |
+| To compound | The size you want to grow to, up to `8192` |
+
+- **Still merging?** Count **all** the ETH that will end up in this validator, and round up. ETH that does not fit under the threshold will not move at Izar.
+- **If you leave it blank,** you get today's level: `32` for `0x01`, or `2048` for `0x02`. With `0x02`, that means no regular payouts until you reach 2048 ETH.
+
+See [Background: what is changing](background.md) for examples.
 
 ## Choose a computer
 
@@ -102,15 +113,33 @@ The tool measures your computer and shows its own estimate before it starts.
 A mnemonic is the list of (usually 24) secret words that your validator keys are made from.
 
 - **We suggest your existing validator mnemonic.** You keep one backup, and your PQ and BLS keys share the same numbers.
-- **A new one also works.** You must then back up both.
+- **A new one also works,** but you must back it up just as carefully.
 - **Never use the mnemonic of a wallet that holds funds**, such as your withdrawal wallet.
+
+!!! warning "Using a new mnemonic? It becomes the one that matters"
+    After Izar, your old BLS keys no longer work, so the old mnemonic cannot bring your validator back. **Only the mnemonic that made your PQ key can.** If you lose your key files and that mnemonic, your validator cannot sign and stops earning. You would have to exit it from your withdrawal address.
+
+    Write the new mnemonic down, check it, and label it "PQ validator keys", so that nobody throws away the wrong one. Keep the old one at least until Izar is done and your validator is working.
+
+!!! danger "Paper only. Never save your mnemonic on a computer or phone"
+    - **Write it on paper by hand.** Check every word and the order, and keep it somewhere safe.
+    - **Never** put it in a file, a note, an email, a chat, a password manager or the cloud.
+    - **Never** take a photo or screenshot of it, print it, or copy and paste it.
+    - **Type it in one place only:** the key tool, on your offline computer, reading from the paper.
+    - **Never** type it into a website, or give it to anyone who offers to help.
 
 ## Write it down
 
-- [ ] My validator's public key and number
-- [ ] Which mnemonic I will use, and the key's index (`0` for your first validator, `1` for your second)
-- [ ] Register, or merge into which validator
-- [ ] My sweep threshold, or "blank"
-- [ ] The wallet that holds my withdrawal address
+| What | Where to find it |
+| --- | --- |
+| **Validator public key** | On [beaconcha.in](https://beaconcha.in). It starts with `0x`, followed by 96 letters and numbers. It is also called the BLS public key or "pubkey" |
+| **Validator index** | On beaconcha.in. It is the number the network gave your validator, such as `123456` |
+| **Key index** | Its place in your mnemonic: `0` for the first validator you made, `1` for the second. **This is not the validator index** |
+| **Sweep threshold** | You chose it above |
+| **Withdrawal address** | On beaconcha.in, and which wallet holds it |
+
+The first two and your withdrawal address are public, so you can save them on your computer. Note **which** mnemonic you will use, but keep its words on paper only.
+
+If you have several validators, write this down for each one you **keep**. Start any merges now, so that they are out of the way before you register.
 
 **Next: [Step 3: Install the tool](install.md)**

@@ -40,7 +40,7 @@ File names may differ a little between versions.
 
 ## Back up
 
-- [ ] Your mnemonic is written on paper or metal, and stored somewhere safe
+- [ ] The mnemonic that made your **PQ key** is written on paper or metal, and stored somewhere safe. After Izar, it is the one that matters
 - [ ] Your keystore password is stored separately
 - [ ] The whole `validator_keys` folder is on a USB drive
 - [ ] The `pq_registrations` folder is on a USB drive, to take to your online computer

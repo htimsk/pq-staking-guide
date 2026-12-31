@@ -9,6 +9,39 @@ Follow the normal steps, but use this page for **Step 4**. The commands below ar
 | PQ keys to make | One per validator | **One** |
 | After Izar | Several validators | One larger validator |
 | Good for | Keeping validators separate | Most solo stakers with several |
+| When to start | When the final tool is out | **Now** |
+
+## Merge now { #merge-now }
+
+This is the normal merge that already works today. It does not need the PQ tools or the PQ contract. It has a queue, so start early.
+
+| | Merge now | Merge at Izar |
+| --- | --- | --- |
+| Can I start today? | **Yes** | No. The PQ contract is not live |
+| Queue | About **19 days** (December 31), plus about 1 day | None. All merges happen at once |
+| Payouts until Izar | None until you reach 2048 ETH, because the validator you keep becomes `0x02` | No change |
+| Main risk | It may not finish before Izar | The rules are still a draft, and the order of your requests matters |
+
+**We suggest merging now.** You then have one validator to register, and one thing less to do in January.
+
+!!! danger "Check every key and address. A merge cannot be undone"
+    - Changing a validator to `0x02` is permanent.
+    - The ETH of the validator you merge away then belongs to the validator you **keep**, and is later paid to **that** validator's withdrawal address. Only merge into a validator you control.
+    - Do not exit the validators first. A validator that is exiting cannot be merged.
+
+1. Practice on the [Hoodi Launchpad](https://hoodi.launchpad.ethereum.org/en/validator-actions) if you can.
+2. Open **Validator Actions** on the official [Staking Launchpad](https://launchpad.ethereum.org/en/validator-actions). Type the address yourself.
+3. Connect the wallet that holds the withdrawal address of the validator you want to **keep**, and upgrade that validator to **compounding** (`0x02`). Skip this if it already starts with `0x02`.
+4. Wait until beaconcha.in shows that it starts with `0x02`.
+5. Consolidate each of the other validators into it. Send each request from the withdrawal address of the validator being **merged away**. That validator must have been active for at least about 27 hours.
+6. **Keep all your validators running** until beaconcha.in shows that the merged ones have exited and their ETH has moved.
+
+Each request costs gas and a small network fee.
+
+When you pre-register the validator you keep, set its [sweep threshold](plan.md#choose-your-sweep-threshold) to at least **all the ETH together**.
+
+??? question "What if my merge is still in the queue at Izar?"
+    In the current draft, the network finishes it at Izar, without more waiting. This only works if the validator you **keep** is registered, and its sweep threshold is high enough for all the ETH. ETH that does not fit stays behind and is paid to the merged validator's own withdrawal address about 9 days later.
 
 ## Register each one
 
@@ -68,7 +101,9 @@ The tool uses **one graphics card**, even if you have more. To go faster, run it
 
     We do not know of a way to do this on Windows. Use a second computer instead.
 
-## Merge into one
+## Merge at Izar instead
+
+Use this only if you did not [merge now](#merge-now). The merge requests go through the PQ registration contract, once it is live.
 
 ![Three validators of 32 ETH become one of 96 ETH at Izar. Register the one you keep first, then send each merge from the withdrawal address of the validator being merged away.](img/merge.svg)
 

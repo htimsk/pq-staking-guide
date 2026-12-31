@@ -48,6 +48,7 @@ markdown_extensions:
       custom_checkbox: true
 nav:
   - Start here: index.md
+  - "Background: what is changing": post-quantum/background.md
   - "Step 1: 0x00 validators only": post-quantum/withdrawal-address.md
   - "Step 2: Make your plan": post-quantum/plan.md
   - "Step 3: Install the tool": post-quantum/install.md
