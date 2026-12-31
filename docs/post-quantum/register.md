@@ -3,7 +3,7 @@
 You now send the registration from your withdrawal address. This part happens on your normal online computer.
 
 !!! info "Not ready yet"
-    The registration contract is not live, and Staker Console cannot submit registrations yet. This page shows what to expect. The exact clicks will be added once both are ready.
+    The PQ registration contract ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)) is not live, and Staker Console cannot submit registrations yet. This page shows what to expect. The exact clicks will be added once both are ready.
 
 ## Before you send
 

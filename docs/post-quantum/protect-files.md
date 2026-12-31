@@ -7,6 +7,8 @@
 
 ![Four-panel cartoon: my key has 4.3 billion one-time signatures. So you will never use one twice, right? You imported the signing protection file, right?](img/meme-leaf.svg){ width="560" }
 
+![Safe: one key in one validator client, which tracks the used leaves. Danger: two copies of a key can use the same leaf.](img/one-leaf.svg)
+
 ## Know your files
 
 | File | Folder | What it is | Secret? |

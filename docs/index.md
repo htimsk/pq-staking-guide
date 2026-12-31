@@ -15,23 +15,26 @@ Nobody has publicly broken a validator's BLS key. The aim is to switch before an
 The switch happens at an upgrade called **Izar**. Before then, every validator must either **register a PQ key** or **ask to be merged into a validator that has one**.
 
 !!! warning "What happens if I do nothing?"
-    Your validator is **exited at Izar** and its ETH is sent to your withdrawal address. You stop earning, and new stake is not expected to be possible until a later upgrade.
+    Your validator is **exited at Izar** and its ETH is sent to your withdrawal address. You stop earning, and you cannot simply stake again: **new stake will not be possible until an upgrade called Bogotá, at the earliest**. That is expected about 30 days or more after Izar.
 
     **If you never set a withdrawal address (a `0x00` validator), act now.** You cannot register, you cannot set an address after Izar, and no rescue is promised. See [Set a withdrawal address](post-quantum/withdrawal-address.md).
 
 ## When does it happen?
+
+![Timeline: the PQ registration contract goes live around January 7. Aim to register by January 24. Glamsterdam is January 26. Heze is around January 27. Izar is late January to early February, or later. New stake is possible at Bogotá at the earliest, about 30 days or more after Izar.](post-quantum/img/timeline.svg)
 
 **Only the Glamsterdam date and the January 7 tool change are fixed.** The rest are the fastest dates discussed by the core developers, and could move later.
 
 | Date | What happens | Status |
 | --- | --- | --- |
 | **Jan 7, 2027** | `ethstaker-deposit-cli` stops making new mainnet deposits | Set in the current code |
-| Around Jan 7 | The registration contract goes live | Tentative |
+| Around Jan 7 | The **PQ registration contract** ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)) goes live. This is where you pre-register your PQ key | Tentative |
 | **Jan 24** | **Aim to have your registration sent by this day** | Our suggested target |
 | **Jan 26** | Glamsterdam upgrade. Update your node first | Scheduled |
 | Around Jan 27 | Heze upgrade: the network starts to process registrations | Tentative |
 | About 4 to 5 days before Izar | Registration may close | Not decided |
-| Late Jan to early Feb, or later | **Izar: validators switch to PQ keys** | Not decided |
+| Late Jan to early Feb, or later | **Izar: validators switch to PQ keys.** No new stake from here | Not decided |
+| About 30 days or more after Izar | **Bogotá: new stake possible again, at the earliest.** Developers aim for late March to early April | Proposed |
 
 Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https://pq.ethereum.org/updates/) for the latest dates.
 

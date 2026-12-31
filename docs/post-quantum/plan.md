@@ -2,6 +2,8 @@
 
 You need about 15 minutes, and a pen and paper. You do not need your mnemonic yet.
 
+![Decision chart: if your credentials start with 0x00, set a withdrawal address first. To stop staking, exit before Izar. With one validator, register it. With several, merge them into one or register each.](img/what-to-do.svg)
+
 ## Check your withdrawal address
 
 1. Open [beaconcha.in](https://beaconcha.in) and search for your validator.

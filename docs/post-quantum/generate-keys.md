@@ -2,6 +2,8 @@
 
 One command makes your PQ key **and** the registration file. This page covers **one validator**. For more, see [Several validators](multiple-validators.md).
 
+![The mnemonic stays on the offline computer. The registration file goes to your everyday computer. The key, its cache files and its signing protection file go together to one validator client.](img/offline-online.svg)
+
 ## Before you start
 
 - [ ] Your terminal is still in the folder from [Step 2](install.md)

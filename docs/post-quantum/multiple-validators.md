@@ -70,6 +70,8 @@ The tool uses **one graphics card**, even if you have more. To go faster, run it
 
 ## Merge into one
 
+![Three validators of 32 ETH become one of 96 ETH at Izar. Register the one you keep first, then send each merge from the withdrawal address of the validator being merged away.](img/merge.svg)
+
 !!! warning "Check the withdrawal addresses first"
     - Each merge must be sent from the withdrawal address of the validator being **merged away**.
     - Its ETH then belongs to the validator you **keep**, and is later paid to **that** validator's withdrawal address.

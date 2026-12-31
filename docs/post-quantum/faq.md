@@ -42,7 +42,7 @@ Quantum computers are still a future risk. AI-assisted attacks on elliptic curve
     With a withdrawal address (`0x01` or `0x02`), no. Your validator is exited and the ETH goes to that address, but you stop earning. With `0x00`, you might.
 
 ??? question "Can I start a new validator now?"
-    Be very careful. It must be active **and** registered before Izar. From January 7, the tool stops making mainnet deposits by default for this reason.
+    Be very careful. It must be active **and** registered before Izar. From January 7, the tool stops making mainnet deposits by default for this reason. After Izar, new stake will not be possible until the **Bogotá** upgrade at the earliest, about 30 days or more later. It needs a new deposit contract, which is proposed for Bogotá but not final.
 
 ??? question "What does registering cost?"
     Only gas. There is no fee, and you never send ETH with a registration.
