@@ -4,3 +4,10 @@
 .md-typeset .md-clipboard, .md-typeset .md-code__button { color: var(--md-default-fg-color--light); opacity: 1; }
 /* Long commands scroll under the button: give it a solid background */
 .md-typeset .md-code__nav, .md-typeset .md-clipboard { background-color: var(--md-code-bg-color); border-radius: .2rem; }
+
+/* The logo has a white background, so show it as a card in the dark theme. */
+.author-logo {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px 10px 0;
+}

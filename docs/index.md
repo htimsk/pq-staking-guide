@@ -2,6 +2,8 @@
 
 *Created by **Yorick** (EthStaker) and **Ken Smith** ([NextBlock Solutions](https://nextblock.solutions))*
 
+[![NextBlock Solutions](assets/nextblock-solutions.png){ .author-logo width="200" }](https://nextblock.solutions)
+
 !!! danger "Draft: do not use this for mainnet yet"
     The final tools are not released and the dates are not final. For now, read the plan and practice on the Hoodi testnet.
     Last checked: **December 31, 2026**.
