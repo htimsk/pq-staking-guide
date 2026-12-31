@@ -63,6 +63,8 @@ It looks complicated. It is really five steps.
 !!! tip "Practice on Hoodi first"
     This is moving fast. Do every step on the Hoodi testnet, write down what you did, then follow the same notes on mainnet.
 
+    **Never use your mainnet mnemonic for practice.** Use your Hoodi validator's own mnemonic, or a throwaway one. Practice often happens on an online computer with test software, and anyone who gets your mainnet mnemonic gets your real validator keys. Never load a practice key on mainnet, or a mainnet key on Hoodi.
+
 ## Stay safe
 
 - **Nobody needs your mnemonic.** EthStaker, client teams and support staff will never ask for it.
