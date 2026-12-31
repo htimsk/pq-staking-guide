@@ -107,4 +107,4 @@ These are estimates worked out from smaller builds.
 - For a GPU build, run the tool directly on Linux or Windows. The GPU does not work in Docker or WSL2.
 - Making several keys? See [how to share the work](multiple-validators.md#share-the-work-between-graphics-cards-or-computers).
 
-**Back to [Step 3: Make your keys](generate-keys.md)**
+**Back to [Step 4: Make your keys](generate-keys.md)**

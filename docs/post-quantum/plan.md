@@ -1,8 +1,8 @@
-# Step 1: Make your plan
+# Step 2: Make your plan
 
 You need about 15 minutes, and a pen and paper. You do not need your mnemonic yet.
 
-![Decision chart: if your credentials start with 0x00, set a withdrawal address first. To stop staking, exit before Izar. With one validator, register it. With several, merge them into one or register each.](img/what-to-do.svg)
+![Decision chart. First, if your credentials start with 0x00, set a withdrawal address. Decision 1: consolidate or not. Decision 2: pre-register a PQ key or not. If yes, make your keys, then pre-register once the contract is deployed. If no, exit yourself before Izar or be exited at Izar.](img/what-to-do.svg)
 
 ## Check your withdrawal address
 
@@ -20,24 +20,34 @@ Make sure you can still send a transaction **from that withdrawal address**. Onl
 !!! note "Using Rocket Pool, Lido or another protocol?"
     Your withdrawal address may be a smart contract that you cannot send from directly. Follow your protocol's own instructions instead of this guide.
 
-## Choose what each validator will do
+## Decision 1: Consolidate, or not?
 
-=== "I have one validator"
+**Only one validator?** Skip to [Decision 2](#pre-register).
 
-    **Register it.** You make one PQ key. Nothing else to choose.
+- **Consolidate (merge) them into one.** Only the validator you keep needs a PQ key, so this is much less work. It must be registered **first**, then you send the merges. They all happen at once, at Izar.
+- **Keep them separate.** Each one needs its own PQ key and its own registration.
 
-=== "I have several validators"
+See [Several validators](multiple-validators.md) before you choose.
 
-    You can:
+## Decision 2: Pre-register, or not? { #pre-register }
 
-    - **Register each one.** Each needs its own PQ key.
-    - **Merge them into one.** Only the validator you keep needs a PQ key, so this is much less work. All the merges happen at once, at Izar.
+- **Yes, I want to keep staking.** Carry on with this page, then make your PQ keys. The instructions for sending the registration will come once the contract is deployed.
+- **No, I want to stop.** You can exit yourself, or do nothing and be exited at Izar.
 
-    See [Several validators](multiple-validators.md) before you choose.
+### If you do not register { #not-registering }
 
-=== "I want to stop staking"
+| | Exit yourself, before Izar | Be exited at Izar |
+| --- | --- | --- |
+| **Good** | You choose when. You do not depend on Izar's date or rules | Nothing to do, and no penalty. You skip the exit queue, and earn until Izar |
+| **Bad** | The exit queue is about **21 days** (December 31). You must keep your node running until your exit | Your ETH is locked for about **9 days** after Izar. The date and the rules could still change |
+| **When the ETH arrives** | About 1 day after your exit, plus up to about 5 days for the payout sweep | About 9 days after Izar, plus the sweep, which could be slower if many validators leave at once |
+| **If you are `0x00`** | You can exit, but your ETH stays locked until you set a withdrawal address. Do that **before Izar** | **Your ETH is locked, and no rescue is promised** |
 
-    Exit your validator the normal way, before Izar. See [How to exit a validator](https://docs.ethstaker.org/tutorials/how-to-exit-a-validator/).
+**Exiting late gains you little.** If you are still in the exit queue at Izar, the draft rules exit you then, with the same 9-day wait. If Izar comes on January 31 and the queue stays this long, you would need to exit by about **January 8** to be out in time. Check the [current queue](https://www.validatorqueue.com/) first.
+
+**You cannot come straight back.** After Izar, new stake is not possible until Bogotá at the earliest, whichever way you left.
+
+To exit yourself, see [How to exit a validator](https://docs.ethstaker.org/tutorials/how-to-exit-a-validator/). **If you are not registering, you can stop here.**
 
 ## Choose a sweep threshold (optional)
 
@@ -91,4 +101,4 @@ A mnemonic is the list of (usually 24) secret words that your validator keys are
 - [ ] My sweep threshold, or "blank"
 - [ ] The wallet that holds my withdrawal address
 
-**Next: [Step 2: Install the tool](install.md)**
+**Next: [Step 3: Install the tool](install.md)**

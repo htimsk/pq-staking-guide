@@ -1,4 +1,4 @@
-# Step 4: Protect your files
+# Step 5: Protect your files
 
 !!! danger "The most important rule in this guide"
     A PQ key is made of about 4 billion **one-time** keys, called **leaves**. **The same leaf must never sign two different messages.** If it does, others may be able to forge your signature at that leaf.
@@ -16,23 +16,23 @@
 | `keystore-m_5326_….json` | `validator_keys` | Your PQ key, locked with your password | **Yes** |
 | `signing_protection-….json` | `validator_keys` | The list of used leaves | Not secret, but **nobody else may change it** |
 | `….xmsscache`, `….vrfcache` | `validator_keys` | Saves hours of rebuilding the key | No |
-| `pq_registration_data-….json` | `pq_registrations` | What you submit in Step 5 | No |
+| `pq_registration_data-….json` | `pq_registrations` | What you submit in Step 6 | No |
 
 File names may differ a little between versions.
 
 ## Follow this order
 
-1. **Make the key and registration file.** You did this in Step 3.
+1. **Make the key and registration file.** You did this in Step 4.
 2. **Stop.** Do not run `pq-registration` for this key again, unless you must correct a mistake and have not imported the key yet.
 3. **Keep all the files together**, exactly as the tool left them.
-4. **Import the keystore and its signing protection file together** into **one** validator client. See [Step 5](register.md#import-your-key).
+4. **Import the keystore and its signing protection file together** into **one** validator client. See [Step 6](register.md#import-your-key).
 5. From then on, **only that validator client signs** with this key.
 
 ## Never do this
 
 - Run the same key in two places at once.
 - Import a key without its signing protection file.
-- Use an old copy of the signing protection file. After your validator starts signing, the copy from Step 3 is out of date.
+- Use an old copy of the signing protection file. After your validator starts signing, the copy from Step 4 is out of date.
 - Use the same key for two validators or on two networks.
 
 !!! tip "Moving to another machine later?"
@@ -47,4 +47,4 @@ File names may differ a little between versions.
 
 Only the `pq_registrations` folder is needed for registering. Your mnemonic never leaves the offline computer.
 
-**Next: [Step 5: Register](register.md)**
+**Next: [Step 6: Pre-register](register.md)**

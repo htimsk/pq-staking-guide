@@ -22,7 +22,7 @@ Then open <http://localhost:8000>.
 
 ## Before this guide can say "ready for mainnet"
 
-- [ ] Someone has run a full key with `--use-gpu` on Linux and on Windows, and checked the questions and file names in Steps 3 and 4.
+- [ ] Someone has run a full key with `--use-gpu` on Linux and on Windows, and checked the questions and file names in Steps 4 and 5.
 - [ ] The dates in `docs/index.md` **and** in the picture `docs/post-quantum/img/timeline.svg` are up to date.
 - [ ] `ethstaker-deposit-cli` has a final release with PQ support. Then replace the `v2.0.0-dev` download commands in `docs/post-quantum/install.md`.
 - [ ] Staker Console can submit PQ registrations. Then write out the clicks in `docs/post-quantum/register.md`.

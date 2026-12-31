@@ -1,6 +1,6 @@
 # Several validators
 
-Follow the normal steps, but use this page for **Step 3**. The commands below are for Hoodi. Add `--use-gpu` only if you have a graphics card.
+Follow the normal steps, but use this page for **Step 4**. The commands below are for Hoodi. Add `--use-gpu` only if you have a graphics card.
 
 ## Register or merge?
 
@@ -160,10 +160,10 @@ When it finishes, look for a line such as `96 ETH in total, sweep threshold 2048
 
 ### 4. Send them in the right order
 
-Register the validator you **keep** first, and wait until the network shows it as registered. Then send the merges. See [Step 5](register.md).
+Register the validator you **keep** first, and wait until the network shows it as registered. Then send the merges. See [Step 6](register.md).
 
 ## If your validators have different mnemonics
 
 The PQ key does not have to come from the BLS key's mnemonic. List the public keys in `batch.json`, and choose **one** mnemonic for all the PQ keys. Give every validator that registers its own `index`, and never use an index twice.
 
-**Next: [Step 4: Protect your files](protect-files.md)**
+**Next: [Step 5: Protect your files](protect-files.md)**

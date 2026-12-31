@@ -1,9 +1,19 @@
-# Set a withdrawal address (0x00 validators)
+# Step 1: Set a withdrawal address (0x00 validators only)
+
+**Do your withdrawal credentials start with `0x01` or `0x02`?** Skip this page and go to [Step 2](plan.md). Not sure? [Check here](plan.md#check-your-withdrawal-address).
 
 If your withdrawal credentials start with `0x00`, do this **now**. You do not need to wait for the new tools.
 
 !!! danger "After Izar it is too late"
     A `0x00` validator cannot register, and is exited at Izar. You will not be able to set an address after that. Developers have discussed both a rescue and burning the ETH, and **nothing is promised**.
+
+## Stay or leave? You need an address for both
+
+| | What to do |
+| --- | --- |
+| **I want to keep staking** | Set the address now, then pre-register a PQ key before Izar |
+| **I want to leave** | Set the address now, then exit yourself or be exited at Izar. [Compare the two](plan.md#not-registering) |
+| **I only exit, and set no address** | **Your ETH stays locked.** Exiting alone does not pay it out |
 
 You need the **mnemonic you made the validator with**.
 
@@ -104,4 +114,4 @@ It asks for your mnemonic, your key's index (`0` for the first), your validator 
 
 For more detail, see EthStaker's [Updating withdrawal credentials](https://docs.ethstaker.org/tutorials/updating-withdrawal-credentials/).
 
-**Next: go back to [Step 1: Make your plan](plan.md)**
+**Next: [Step 2: Make your plan](plan.md)**

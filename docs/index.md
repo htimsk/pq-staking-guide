@@ -50,15 +50,29 @@ Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https:
 !!! danger "Do not deposit or top up close to Izar"
     A deposit or top-up that is still waiting in the queue when Izar arrives, or is sent after it, **will not become stake**. The current draft (changed on December 30) sends the ETH back to the withdrawal address instead. That rule is not final, and a deposit that carries no withdrawal address (`0x00`) is **not refunded**. Check the deposit queue first, and leave weeks, not days.
 
-## The five steps
+## What do I need to do?
 
-It looks complicated. It is really five steps.
+**Start here if you are a `0x00` validator.** You must [set a withdrawal address](post-quantum/withdrawal-address.md) **before Izar**, whether you want to stay or leave. Exiting on its own does not free your ETH. After that, you can keep staking or exit.
 
-1. **[Make your plan](post-quantum/plan.md).** Check your validator and decide whether to register or merge.
-2. **[Install the tool](post-quantum/install.md)** on Linux or Windows.
-3. **[Make your keys](post-quantum/generate-keys.md).** This takes minutes on a graphics card (GPU), or hours on a processor (CPU).
-4. **[Protect your files](post-quantum/protect-files.md).** One of them keeps your key safe. Do not skip this.
-5. **[Register](post-quantum/register.md)** from your withdrawal address, then check that it worked.
+Then everyone makes two decisions. [Step 2](post-quantum/plan.md) helps you with both.
+
+**Decision 1: Consolidate, or not?** Only if you have several validators. If you consolidate (merge) them into one, only the validator you keep needs a PQ key.
+
+**Decision 2: Pre-register, or not?**
+
+- **No, I want to stop.** Exit yourself, or be exited at Izar. [Compare the two](post-quantum/plan.md#not-registering).
+- **Yes, I want to keep staking.** Follow all the steps below.
+
+## The steps
+
+| Step | What you do | Can I do it now? |
+| --- | --- | --- |
+| [1. `0x00` validators only: set a withdrawal address](post-quantum/withdrawal-address.md) | Do this first, to stay **or** to leave | **Yes. Do it now** |
+| [2. Make your plan](post-quantum/plan.md) | Make the two decisions and choose a computer | **Yes** |
+| [3. Install the tool](post-quantum/install.md) | Linux or Windows | Practice version only |
+| [4. Make your keys](post-quantum/generate-keys.md) | Minutes on a graphics card (GPU), hours on a processor (CPU) | Practice on Hoodi. **Wait for the final release for mainnet** |
+| [5. Protect your files](post-quantum/protect-files.md) | One of them keeps your key safe. Do not skip this | Practice on Hoodi |
+| [6. Pre-register](post-quantum/register.md) | Send it from your withdrawal address, then check that it worked | **Not yet.** Instructions will come once the contract is deployed |
 
 !!! tip "Practice on Hoodi first"
     This is moving fast. Do every step on the Hoodi testnet, write down what you did, then follow the same notes on mainnet.

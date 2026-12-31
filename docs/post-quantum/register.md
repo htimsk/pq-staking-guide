@@ -1,9 +1,11 @@
-# Step 5: Register
+# Step 6: Pre-register
 
 You now send the registration from your withdrawal address. This part happens on your normal online computer.
 
-!!! info "Not ready yet"
-    The PQ registration contract ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)) is not live, and Staker Console cannot submit registrations yet. This page shows what to expect. The exact clicks will be added once both are ready.
+!!! info "Instructions coming once the contract is deployed"
+    The PQ registration contract ([EIP-8483](https://eips.ethereum.org/EIPS/eip-8483)) is not live yet. We will add the exact steps here once it is deployed and tested. Until then, **do not follow registration steps from anyone else**.
+
+    You can already read what to have ready, and how to check that it worked.
 
 ## Before you send
 
@@ -16,10 +18,7 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 
 ## Send it
 
-1. Open **Staker Console**, from the link on [ethstaker.org](https://ethstaker.org).
-2. Connect the wallet that holds your withdrawal address.
-3. Load your `pq_registration_data-….json` file.
-4. Check the validator's public key, then approve the transaction.
+*Coming once the contract is deployed.*
 
 !!! warning "Merging validators? The order matters"
     Send the registration of the validator you are **keeping** first. **Wait until the network shows it as registered**, then send the merges. A merge sent too early is ignored, and that validator would be exited at Izar.

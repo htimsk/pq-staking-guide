@@ -1,4 +1,4 @@
-# Step 2: Install the tool
+# Step 3: Install the tool
 
 You will install **ethstaker-deposit-cli**, the program that makes the keys. Pick your system once and the whole guide follows it.
 
@@ -205,4 +205,4 @@ Skip this if you will use only the CPU.
 
     Install the normal driver from [NVIDIA](https://www.nvidia.com/drivers), [AMD](https://www.amd.com/support) or [Intel](https://www.intel.com/content/www/us/en/download-center/home.html), then restart. There is nothing else to set up.
 
-**Next: [Step 3: Make your keys](generate-keys.md)**
+**Next: [Step 4: Make your keys](generate-keys.md)**

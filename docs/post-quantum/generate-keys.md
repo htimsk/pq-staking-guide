@@ -1,4 +1,4 @@
-# Step 3: Make your keys
+# Step 4: Make your keys
 
 One command makes your PQ key **and** the registration file. This page covers **one validator**. For more, see [Several validators](multiple-validators.md).
 
@@ -6,9 +6,9 @@ One command makes your PQ key **and** the registration file. This page covers **
 
 ## Before you start
 
-- [ ] Your terminal is still in the folder from [Step 2](install.md)
+- [ ] Your terminal is still in the folder from [Step 3](install.md)
 - [ ] The computer is plugged in and will not go to sleep
-- [ ] You have the notes from [Step 1](plan.md)
+- [ ] You have the notes from [Step 2](plan.md)
 - [ ] **Mainnet only:** the computer is offline. Turn off Wi-Fi and unplug the network cable
 
 !!! info "How offline is offline enough?"
@@ -72,7 +72,7 @@ This list comes from the tool's current code. The order and wording may differ a
 | Mnemonic | Type your words, with spaces between them. You type them twice |
 | Starting account index | `0` for your first validator, `1` for your second, and so on |
 | How many PQ registrations | `1` |
-| Sweep threshold | `none`, or your number from Step 1 |
+| Sweep threshold | `none`, or your number from Step 2 |
 | Public key to consolidate into | `none` |
 | Keystore password | Choose a strong password and **write it down** |
 
@@ -83,7 +83,7 @@ This list comes from the tool's current code. The order and wording may differ a
 
 The tool times your computer, shows an estimate, then shows its progress. **It cannot be paused.** If it stops, start again from the beginning.
 
-When it finishes you see **Success!** and a warning about used leaves. [Step 4](protect-files.md) explains that warning.
+When it finishes you see **Success!** and a warning about used leaves. [Step 5](protect-files.md) explains that warning.
 
 ## Check that it made the key for the right validator
 
@@ -117,4 +117,4 @@ No graphics card? Remove `--use-gpu`.
     - **`--build-twice` says the two differ:** do not trust this computer for keys. Use another one.
     - **I want to keep using the computer:** on a CPU build, add `--max-threads 4` to use only 4 threads. It takes longer.
 
-**Next: [Step 4: Protect your files](protect-files.md)**
+**Next: [Step 5: Protect your files](protect-files.md)**

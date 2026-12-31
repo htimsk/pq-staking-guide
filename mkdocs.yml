@@ -46,13 +46,13 @@ markdown_extensions:
       custom_checkbox: true
 nav:
   - Start here: index.md
-  - "Step 1: Make your plan": post-quantum/plan.md
-  - "Step 2: Install the tool": post-quantum/install.md
-  - "Step 3: Make your keys": post-quantum/generate-keys.md
-  - "Step 4: Protect your files": post-quantum/protect-files.md
-  - "Step 5: Register": post-quantum/register.md
+  - "Step 1: 0x00 validators only": post-quantum/withdrawal-address.md
+  - "Step 2: Make your plan": post-quantum/plan.md
+  - "Step 3: Install the tool": post-quantum/install.md
+  - "Step 4: Make your keys": post-quantum/generate-keys.md
+  - "Step 5: Protect your files": post-quantum/protect-files.md
+  - "Step 6: Pre-register (coming)": post-quantum/register.md
   - More help:
-    - Set a withdrawal address (0x00): post-quantum/withdrawal-address.md
     - Get the best speed: post-quantum/speed.md
     - Several validators: post-quantum/multiple-validators.md
     - FAQ: post-quantum/faq.md
