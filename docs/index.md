@@ -48,13 +48,11 @@ The switch happens at an upgrade called **Izar**. Before then, every validator m
 Check [Forkcast](https://forkcast.org/upgrade/izar) and [pq.ethereum.org](https://pq.ethereum.org/updates/) for the latest dates.
 
 !!! danger "Do not deposit or top up close to Izar"
-    ETH sent to a validator from the last block before Izar onwards should be treated as **lost**. The latest draft may refund some deposits, but do not rely on it. Leave weeks, not days.
+    A deposit or top-up that is still waiting in the queue when Izar arrives, or is sent after it, **will not become stake**. The current draft (changed on December 30) sends the ETH back to the withdrawal address instead. That rule is not final, and a deposit that carries no withdrawal address (`0x00`) is **not refunded**. Check the deposit queue first, and leave weeks, not days.
 
 ## The five steps
 
 It looks complicated. It is really five steps.
-
-![Cartoon: a wild-eyed staker points at a board of notes joined by red string. It's all connected! Just register before Izar. That's it.](post-quantum/img/meme-conspiracy.svg){ width="620" }
 
 1. **[Make your plan](post-quantum/plan.md).** Check your validator and decide whether to register or merge.
 2. **[Install the tool](post-quantum/install.md)** on Linux or Windows.
