@@ -9,6 +9,9 @@ hide:
 
 [![NextBlock Solutions](assets/nextblock-solutions.png){ .author-logo width="200" }](https://nextblock.solutions)
 
+!!! warning "Using Rocket Pool, Lido or another staking protocol? This guide is not for you"
+    This guide is only for **solo stakers** who control their own withdrawal address. With a protocol, that address is usually a smart contract that you cannot send from directly, so these steps will not work. **Follow your protocol's own instructions.**
+
 !!! danger "Draft: do not use this for mainnet yet"
     The final tools are not released and the dates are not final. For now, read the plan and practice on the Hoodi testnet.
     Last checked: **December 31, 2026**.

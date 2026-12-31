@@ -17,9 +17,6 @@ You need about 15 minutes, and a pen and paper. You do not need your mnemonic ye
 
 Make sure you can still send a transaction **from that withdrawal address**. Only that address can register your validator.
 
-!!! note "Using Rocket Pool, Lido or another protocol?"
-    Your withdrawal address may be a smart contract that you cannot send from directly. Follow your protocol's own instructions instead of this guide.
-
 ## Decision 1: Consolidate, or not?
 
 **Only one validator?** Skip to [Decision 2](#pre-register).
