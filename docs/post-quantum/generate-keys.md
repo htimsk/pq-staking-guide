@@ -9,6 +9,9 @@ One command makes your PQ key **and** the registration file. This page covers **
 - [ ] You have the notes from [Step 1](plan.md)
 - [ ] **Mainnet only:** the computer is offline. Turn off Wi-Fi and unplug the network cable
 
+!!! info "How offline is offline enough?"
+    The safest choice is a computer started from a fresh USB drive (a "live USB") that never goes online again. The graphics driver can be hard to set up that way, so you may have to use the CPU, which takes hours. Unplugging your everyday computer is easier but weaker: a virus already on it could save your mnemonic and send it later.
+
 !!! danger "Never practice with your mainnet mnemonic"
     For Hoodi, use your Hoodi validator's mnemonic, or make a throwaway one:
 
@@ -56,7 +59,7 @@ One command makes your PQ key **and** the registration file. This page covers **
 
 ## Answer the questions
 
-The order may differ a little between versions.
+This list comes from the tool's current code. The order and wording may differ a little in your version.
 
 | Question | Answer for one validator |
 | --- | --- |

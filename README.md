@@ -4,7 +4,7 @@ A step-by-step guide, for Linux and Windows, to making and registering post-quan
 
 **Status: draft.** The tools and dates are not final. Do not use it for mainnet yet.
 
-Read it at <https://htimsk.github.io/pq-staking-guide/> or browse [`docs/`](docs/index.md).
+Read it at **<https://htimsk.github.io/pq-staking-guide/>**. The tabs and copy buttons only work there, not in GitHub's file view.
 
 ## Preview it on your computer
 
@@ -20,6 +20,7 @@ Then open <http://localhost:8000>.
 
 ## Before this guide can say "ready for mainnet"
 
+- [ ] Someone has run a full key with `--use-gpu` on Linux and on Windows, and checked the questions and file names in Steps 3 and 4.
 - [ ] `ethstaker-deposit-cli` has a final release with PQ support. Then replace the `v2.0.0-dev` download commands in `docs/post-quantum/install.md`.
 - [ ] Staker Console can submit PQ registrations. Then write out the clicks in `docs/post-quantum/register.md`.
 - [ ] The registration contract is live on Hoodi, and someone has followed the whole guide there, on Linux and on Windows.

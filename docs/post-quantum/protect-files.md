@@ -14,6 +14,8 @@
 | `….xmsscache`, `….vrfcache` | `validator_keys` | Saves hours of rebuilding the key | No |
 | `pq_registration_data-….json` | `pq_registrations` | What you submit in Step 5 | No |
 
+File names may differ a little between versions.
+
 ## Follow this order
 
 1. **Make the key and registration file.** You did this in Step 3.

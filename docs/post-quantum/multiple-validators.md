@@ -30,7 +30,28 @@ Keys are made one after another, so three take three times as long.
 
 ## Merge into one
 
+!!! warning "Check the withdrawal addresses first"
+    - Each merge must be sent from the withdrawal address of the validator being **merged away**.
+    - Its ETH then belongs to the validator you **keep**, and is later paid to **that** validator's withdrawal address.
+
+    Only merge validators whose withdrawal addresses you control.
+
 You need a list of your validators in a small file. **Staker Console** can make this file for you once its PQ features are released. You can also write it yourself.
+
+??? tip "Without a file"
+    If all your validators come from one mnemonic, in order, and hold 32 ETH each, you can do it in one command. This merges validators `1` and `2` into validator `0`. Replace `0xKEEP` with the public key of validator `0`.
+
+    === "Linux"
+
+        ```sh
+        ./deposit pq-registration --chain hoodi --start_index 0 --num_keys 3 --consolidation_targets 0xKEEP --sweep_thresholds 2048 --use-gpu
+        ```
+
+    === "Windows"
+
+        ```powershell
+        .\deposit.exe pq-registration --chain hoodi --start_index 0 --num_keys 3 --consolidation_targets 0xKEEP --sweep_thresholds 2048 --use-gpu
+        ```
 
 ### 1. Make the file
 

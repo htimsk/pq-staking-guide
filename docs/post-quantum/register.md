@@ -24,6 +24,8 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 !!! warning "Merging validators? The order matters"
     Send the registration of the validator you are **keeping** first. **Wait until the network shows it as registered**, then send the merges. A merge sent too early is ignored, and that validator would be exited at Izar.
 
+    Send each merge from the withdrawal address of the validator being **merged away**.
+
 ## Check that it worked
 
 **A successful transaction does not prove that you are registered.** The network can still ignore a request, for example if it came from the wrong address.
