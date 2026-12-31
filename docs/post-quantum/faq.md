@@ -1,5 +1,16 @@
 # FAQ
 
+## Why the hurry?
+
+Quantum computers are still a future risk. AI-assisted attacks on elliptic curves are the nearer one:
+
+- **Ethereum Foundation, November 23:** AI has ["emerged as a more urgent risk"](https://blog.ethereum.org/2026/11/23/pqai-0) than quantum computers.
+- **Ethereum Foundation, December 6:** BN254, a pairing curve related to the one behind BLS keys, [should be treated as insecure](https://blog.ethereum.org/en/2026/12/06/bn254-security-warning), even without a quantum computer.
+- **Vitalik Buterin, December 29:** on a [developer call](https://forkcast.org/calls/acde/252/), Buterin said the evidence points to better attacks on ordinary elliptic curves, and to something more serious for pairing curves. They do not yet allow real-life breaks.
+- **US agencies including the NSA, December 30:** pairing-based cryptography is [among the most vulnerable](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) and should be dealt with immediately.
+
+**What is not known:** the full attacks have not been published, and nobody has publicly broken BLS12-381, the curve validators use. So prepare carefully, but do not panic or rush past the safety steps.
+
 ## Keys and mnemonics
 
 ??? question "Are all my validator keys linked to one mnemonic?"

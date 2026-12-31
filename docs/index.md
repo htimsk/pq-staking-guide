@@ -8,7 +8,9 @@
     The final tools are not released and the dates are not final. For now, read the plan and practice on the Hoodi testnet.
     Last checked: **December 31, 2026**.
 
-Ethereum is replacing the keys validators sign with. Today's BLS keys could one day be broken by a quantum computer. The new **post-quantum (PQ) keys** are built to resist that.
+Ethereum is replacing the keys validators sign with. The main reason is now **artificial intelligence (AI)**, not quantum computers. AI is helping researchers find new weaknesses in elliptic curves, and the evidence so far points to the biggest ones in the "pairing" curves behind today's BLS validator keys. The Ethereum Foundation calls AI [the more urgent risk](https://blog.ethereum.org/2026/11/23/pqai-0).
+
+Nobody has publicly broken a validator's BLS key. The aim is to switch before anyone can. The new **post-quantum (PQ) keys** use hashes instead of elliptic curves, and are built to resist both AI-found attacks and quantum computers. See [Why the hurry?](post-quantum/faq.md#why-the-hurry)
 
 The switch happens at an upgrade called **Izar**. Before then, every validator must either **register a PQ key** or **ask to be merged into a validator that has one**.
 
