@@ -30,7 +30,7 @@ Someone could then fake your validator's signature at that leaf, and might be ab
 | `….xmsscache`, `….vrfcache` | `validator_keys` | Saves hours of rebuilding the key | No |
 | `pq_registration_data-….json` | `pq_registrations` | What you submit in Step 6 | No |
 
-File names may differ a little between versions.
+File names differ between versions. `v2.0.0-dev` writes one cache file, which ends in `.treecache`. Newer versions write the two above. The steps stay the same.
 
 ## Follow this order
 

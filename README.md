@@ -28,6 +28,7 @@ Then open <http://localhost:8000>.
 - [ ] The sweep threshold still cannot be changed after Izar (`background.md`, `plan.md`).
 - [ ] The dates in `docs/index.md` **and** in the picture `docs/post-quantum/img/timeline.svg` are up to date.
 - [ ] `ethstaker-deposit-cli` has a final release with PQ support. Then replace the `v2.0.0-dev` download commands in `docs/post-quantum/install.md`.
+- [ ] Staker Console makes the batch file on mainnet too. Then update the link in `docs/post-quantum/multiple-validators.md`.
 - [ ] Staker Console can submit PQ registrations. Then write out the clicks in `docs/post-quantum/register.md`.
 - [ ] The registration contract is live on Hoodi, and someone has followed the whole guide there, on Linux and on Windows.
 - [ ] The Heze and Izar dates and the registration cut-off are announced. Then update the table in `docs/index.md`.

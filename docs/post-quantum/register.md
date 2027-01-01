@@ -18,7 +18,7 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 
 ## Send it
 
-*Coming once the contract is deployed.*
+*Coming once the contract is deployed.* [Staker Console](https://hoodi-console.ethstaker.cc/) says that you will be able to submit your registration file there soon.
 
 !!! warning "Merging at Izar? The order matters"
     This is only for merges you did **not** already do [the normal way](multiple-validators.md#merge-now).
@@ -34,6 +34,8 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 Check that your validator shows as registered on the **beacon chain**. The network only starts to process requests at the Heze upgrade, so this may take until after that.
 
 !!! warning "Do not send it again at the last minute"
+    The contract stops accepting requests at a fixed time, which is not set yet. Later ones fail, and ones still waiting in its queue are lost.
+
     A new request replaces the old one. If the new one is not finished in time, you could end up with neither.
 
 ## Import your key

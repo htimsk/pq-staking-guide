@@ -113,7 +113,9 @@ Use this only if you did not [merge now](#merge-now). The merge requests go thro
 
     Only merge validators whose withdrawal addresses you control.
 
-You need a list of your validators in a small file. **Staker Console** can make this file for you once its PQ features are released. You can also write it yourself.
+You need a list of your validators in a small file. **Staker Console** makes it for you.
+
+**Do not merge away a validator that others merge into.** Those merges would be ignored. Merge them all into the same validator.
 
 ??? tip "Without a file"
     If all your validators come from one mnemonic, in order, and hold 32 ETH each, you can do it in one command. This merges validators `1` and `2` into validator `0`. Replace `0xKEEP` with the public key of validator `0`.
@@ -130,30 +132,50 @@ You need a list of your validators in a small file. **Staker Console** can make 
         .\deposit.exe pq-registration --chain hoodi --start_index 0 --num_keys 3 --consolidation_targets 0xKEEP --sweep_thresholds 2048 --use-gpu
         ```
 
-### 1. Make the file
+### 1. Make the file with Staker Console { #staker-console }
 
-Save this as `batch.json` in the same folder as the tool. It keeps the first validator and merges the other two into it.
+[Staker Console](https://hoodi-console.ethstaker.cc/pq-registration) is EthStaker's website for managing validators. It makes the file for you. It never asks for your mnemonic, and it does not make any keys. Today this link is for **Hoodi** only.
 
-```json
-{
-  "role": "validator",
-  "chain_id": 560048,
-  "data": [
-    {"pubkey": "0xKEEP", "index": 0, "sweep_threshold": 2048, "eb": 32},
-    {"pubkey": "0xMERGE1", "consolidation_target": "0xKEEP", "eb": 32},
-    {"pubkey": "0xMERGE2", "consolidation_target": "0xKEEP", "eb": 32}
-  ]
-}
-```
+1. On your online computer, open [hoodi-console.ethstaker.cc/pq-registration](https://hoodi-console.ethstaker.cc/pq-registration).
+2. Connect the wallet that holds your withdrawal address. You can also choose **or specify an address for offline wallets** and paste the address. Then no wallet is needed.
+3. If you land on the Dashboard, open the link from step 1 again. You should see your validators in a list.
+4. For the validator you **keep**, choose **Register**. Change the number next to it to your sweep threshold, as explained in [part 2](#sweep-threshold-merge).
+5. For each validator you **merge away**, choose **Consolidate**, then pick the validator you keep.
+6. Look at the table **Consolidations at the Izar Fork**. **Swept** must be `0 ETH`.
+7. Look for a red **Not registered** box. Those validators are not in your file, and would be exited at Izar.
+8. Press **Download**. Rename the file to `batch.json` and move it to the folder of the key tool. For mainnet, carry it to the offline computer on a USB drive.
 
-Then change:
+!!! danger "Change the threshold yourself"
+    Staker Console fills in `32` for a `0x01` validator, and lets you download the file like that. The ETH you meant to merge would then be **paid out** instead. Always check that **Swept** is `0 ETH`.
 
-- `0xKEEP`, `0xMERGE1` and `0xMERGE2` to your validators' **public keys**.
-- `index` to the index of the validator you keep.
-- `eb` to each validator's **effective balance** in ETH, from beaconcha.in.
-- `chain_id` to `1` for mainnet. `560048` is Hoodi.
+!!! info "The file has no key index"
+    The tool asks for a **starting index**. Use `0` the first time. If you make more PQ keys later with the same mnemonic, **do not start at `0` again**: after 3 keys that started at `0`, start at `3`.
 
-### 2. Set the sweep threshold high enough
+The same page works without merging too: choose **Register** for every validator.
+
+??? tip "Write the file yourself instead"
+    Save this as `batch.json` in the same folder as the tool. It keeps the first validator and merges the other two into it.
+
+    ```json
+    {
+      "role": "validator",
+      "chain_id": 560048,
+      "data": [
+        {"pubkey": "0xKEEP", "index": 0, "sweep_threshold": 2048, "eb": 32},
+        {"pubkey": "0xMERGE1", "consolidation_target": "0xKEEP", "eb": 32},
+        {"pubkey": "0xMERGE2", "consolidation_target": "0xKEEP", "eb": 32}
+      ]
+    }
+    ```
+
+    Then change:
+
+    - `0xKEEP`, `0xMERGE1` and `0xMERGE2` to your validators' **public keys**.
+    - `index` to the index of the validator you keep.
+    - `eb` to each validator's **effective balance** in ETH, from beaconcha.in.
+    - `chain_id` to `1` for mainnet. `560048` is Hoodi.
+
+### 2. Set the sweep threshold high enough { #sweep-threshold-merge }
 
 !!! danger "Do not leave this out"
     `sweep_threshold` must be **more than all the balances added together**, including rewards. Otherwise the extra ETH does not move. It is paid to the withdrawal address of the merged validator instead.
@@ -199,6 +221,6 @@ Register the validator you **keep** first, and wait until the network shows it a
 
 ## If your validators have different mnemonics
 
-The PQ key does not have to come from the BLS key's mnemonic. List the public keys in `batch.json`, and choose **one** mnemonic for all the PQ keys. Give every validator that registers its own `index`, and never use an index twice.
+The PQ key does not have to come from the BLS key's mnemonic. List the public keys in `batch.json` ([Staker Console](#staker-console) can do this), and choose **one** mnemonic for all the PQ keys. If you write the file yourself, give every validator that registers its own `index`. Never use an index twice.
 
 **Next: [Step 5: Protect your files](protect-files.md)**
