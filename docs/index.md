@@ -74,7 +74,7 @@ Then everyone makes two decisions. [Step 2](post-quantum/plan.md) helps you with
 | --- | --- | --- |
 | [1. `0x00` validators only: set a withdrawal address](post-quantum/withdrawal-address.md) | Do this first, to stay **or** to leave | **Yes. Do it now** |
 | [2. Make your plan](post-quantum/plan.md) | Make the two decisions and choose a computer | **Yes** |
-| [3. Install the tool](post-quantum/install.md) | Linux or Windows | Practice version only |
+| [3. Install the tool](post-quantum/install.md) | Linux, Windows or Mac | Practice version only |
 | [4. Make your keys](post-quantum/generate-keys.md) | Minutes on a graphics card (GPU), hours on a processor (CPU) | Practice on Hoodi. **Wait for the final release for mainnet** |
 | [5. Protect your files](post-quantum/protect-files.md) | One of them keeps your key safe. Do not skip this | Practice on Hoodi |
 | [6. Pre-register](post-quantum/register.md) | Send it from your withdrawal address, then check that it worked | **Not yet.** Instructions will come once the contract is deployed |

@@ -7,12 +7,12 @@ One command makes your PQ key **and** the registration file. This page covers **
 ## Before you start
 
 - [ ] Your terminal is still in the folder from [Step 3](install.md)
-- [ ] The computer is plugged in and will not go to sleep
+- [ ] The computer is plugged in and will not go to sleep. On a Mac, [do this](speed.md#before-a-long-build)
 - [ ] You have the notes from [Step 2](plan.md)
 - [ ] **Mainnet only:** the computer is offline. Turn off Wi-Fi and unplug the network cable
 
 !!! info "How offline is offline enough?"
-    The safest choice is a computer started from a fresh USB drive (a "live USB") that never goes online again. The graphics driver can be hard to set up that way, so you may have to use the CPU, which takes hours. Unplugging your everyday computer is easier but weaker: a virus already on it could save your mnemonic and send it later.
+    The safest choice is a computer started from a fresh USB drive (a "live USB") that never goes online again. The graphics driver can be hard to set up that way, so you may have to use the CPU, which takes hours. A Mac with Apple silicon cannot start from a normal Linux USB drive, so use a freshly erased Mac or another computer. Unplugging your everyday computer is easier but weaker: a virus already on it could save your mnemonic and send it later.
 
 !!! danger "Never practice with your mainnet mnemonic"
     For Hoodi, use your Hoodi validator's mnemonic, or make a throwaway one:
@@ -27,6 +27,12 @@ One command makes your PQ key **and** the registration file. This page covers **
 
         ```powershell
         .\deposit.exe generate-mnemonic
+        ```
+
+    === "Mac"
+
+        ```sh
+        ./deposit generate-mnemonic
         ```
 
 ## Practice on Hoodi
@@ -62,6 +68,20 @@ One command makes your PQ key **and** the registration file. This page covers **
 
     ```powershell
     .\deposit.exe pq-registration --chain hoodi
+    ```
+
+=== "Mac"
+
+    **With a graphics card:**
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --use-gpu
+    ```
+
+    **Without one:**
+
+    ```sh
+    ./deposit pq-registration --chain hoodi
     ```
 
 **Practicing on the computer that runs your validator?** [Limit the threads](speed.md#on-your-node) first, so your node is not slowed down.
@@ -134,6 +154,12 @@ It is the same command with `mainnet`. We suggest adding `--build-twice`, which 
 
     ```powershell
     .\deposit.exe pq-registration --chain mainnet --use-gpu --build-twice
+    ```
+
+=== "Mac"
+
+    ```sh
+    ./deposit pq-registration --chain mainnet --use-gpu --build-twice
     ```
 
 No graphics card? Remove `--use-gpu`.

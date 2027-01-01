@@ -59,6 +59,12 @@ This makes keys for **3 validators**, starting from index `0`. Change the `3` to
     .\deposit.exe pq-registration --chain hoodi --start_index 0 --num_keys 3 --use-gpu
     ```
 
+=== "Mac"
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --start_index 0 --num_keys 3 --use-gpu
+    ```
+
 Keys are made one after another, so three take three times as long. See [how long yours will take](plan.md#choose-a-computer).
 
 ### Share the work between graphics cards or computers
@@ -99,7 +105,7 @@ The tool uses **one graphics card**, even if you have more. To go faster, run it
 
     The `!` hides the other cards from that run. Keep the quotes. Check that each run names the card you expect. If the cards are the same model, check that both are busy, for example with `nvidia-smi`.
 
-    We do not know of a way to do this on Windows. Use a second computer instead.
+    We do not know of a way to do this on Windows or a Mac. Use a second computer instead.
 
 ## Merge at Izar instead
 
@@ -130,6 +136,12 @@ You need a list of your validators in a small file. **Staker Console** makes it 
 
         ```powershell
         .\deposit.exe pq-registration --chain hoodi --start_index 0 --num_keys 3 --consolidation_targets 0xKEEP --sweep_thresholds 2048 --use-gpu
+        ```
+
+    === "Mac"
+
+        ```sh
+        ./deposit pq-registration --chain hoodi --start_index 0 --num_keys 3 --consolidation_targets 0xKEEP --sweep_thresholds 2048 --use-gpu
         ```
 
 ### 1. Make the file with Staker Console { #staker-console }
@@ -196,6 +208,12 @@ The same page works without merging too: choose **Register** for every validator
     .\deposit.exe pq-registration --chain hoodi --from_json batch.json --use-gpu
     ```
 
+=== "Mac"
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --from_json batch.json --use-gpu
+    ```
+
 When it finishes, look for a line such as `96 ETH in total, sweep threshold 2048 ETH`. The threshold must be the larger number.
 
 ??? question "It warns that some ETH does not fit"
@@ -211,6 +229,12 @@ When it finishes, look for a line such as `96 ETH in total, sweep threshold 2048
 
         ```powershell
         .\deposit.exe pq-registration --chain hoodi --from_json batch.json --pq_keystores_folder validator_keys
+        ```
+
+    === "Mac"
+
+        ```sh
+        ./deposit pq-registration --chain hoodi --from_json batch.json --pq_keystores_folder validator_keys
         ```
 
     Then delete the older file in `pq_registrations`, so that you submit the right one.

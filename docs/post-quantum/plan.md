@@ -90,6 +90,8 @@ See [Background: what is changing](background.md) for examples.
 
 † **A rough guess, not a measurement.** We worked it out from the NUC 8 and the type of processor. The real time could be very different, so trust the estimate the tool shows you.
 
+**Using a Mac?** We have no times for Macs yet, so go by the estimate the tool shows you.
+
 **A Raspberry Pi is a poor choice.** It has to run for days without stopping, and if it stops you start that key again. Borrow a faster computer if you can. If you must use one, it needs a 64-bit system, good cooling, and the tool's `linux-arm64` download.
 
 !!! example "Will I finish in time?"

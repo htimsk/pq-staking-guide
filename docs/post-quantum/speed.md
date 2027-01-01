@@ -24,12 +24,19 @@ The tool already picks good settings, so most people have **one choice to make: 
     Get-CimInstance Win32_VideoController | Select-Object Name
     ```
 
+=== "Mac"
+
+    ```sh
+    system_profiler SPDisplaysDataType | grep 'Chipset Model'
+    ```
+
 | You see | What you have |
 | --- | --- |
 | Only Intel **UHD**, **Iris** or **Iris Xe** | Built-in graphics, no separate card |
 | **NVIDIA** | A separate graphics card |
 | Intel **Arc** | A separate card, or the built-in graphics of a newer processor such as the one in a NUC 14 |
 | AMD **Radeon** | Could be either. Look up the model name |
+| **Apple M1** or newer | Built-in graphics that the tool can use. [Let it compare](#gpu-or-cpu) |
 
 Two results usually mean that you have built-in graphics **and** a separate card.
 
@@ -89,6 +96,12 @@ The tool already runs at the lowest priority, so your node should go first. To b
     $env:NUMBER_OF_PROCESSORS
     ```
 
+=== "Mac"
+
+    ```sh
+    sysctl -n hw.logicalcpu
+    ```
+
 **2. Start the tool with half that number.** For example, if you have 8 threads, use `4`:
 
 === "Linux"
@@ -101,6 +114,12 @@ The tool already runs at the lowest priority, so your node should go first. To b
 
     ```powershell
     .\deposit.exe pq-registration --chain hoodi --max-threads 4
+    ```
+
+=== "Mac"
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --max-threads 4
     ```
 
 **3. Watch your validator.** If it starts to miss attestations, or the computer gets too hot, stop the tool with **Ctrl+C**. You then have to start that key again from the beginning.
@@ -134,6 +153,12 @@ Use fewer only if you need the computer for something else, such as [running you
     .\deposit.exe pq-registration --chain hoodi --max-threads 4
     ```
 
+=== "Mac"
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --max-threads 4
+    ```
+
 `--max-threads` is only for CPU builds. You cannot use it with `--use-gpu`.
 
 ## AVX-512
@@ -158,6 +183,16 @@ To see what you have:
 
     `True` means you have AVX-512. `False` means you do not. Run it in PowerShell.
 
+=== "Mac"
+
+    **Apple silicon** (M1 or newer) has neither, so skip this. On an **Intel Mac**:
+
+    ```sh
+    sysctl hw.optional.avx2_0 hw.optional.avx512f
+    ```
+
+    `1` means you have it. `0` means you do not.
+
 ## NUCs and mini PCs
 
 This is a general guide. Models vary, so check yours with the commands above.
@@ -178,6 +213,8 @@ This is a general guide. Models vary, so check yours with the commands above.
 | AMD Ryzen 5000 mini PC | No | Built in, Radeon | Let the tool compare |
 | Intel N100 mini PC | No | Built in, slow | Use another computer |
 
+**Using a Mac?** We have no times for Macs yet. Let the tool compare, and please [send us the two estimates](https://github.com/htimsk/pq-staking-guide/issues).
+
 We have times for only four computers of this kind:
 
 | Computer | GPU | CPU, all cores |
@@ -192,9 +229,15 @@ These are estimates worked out from smaller builds. **On the NUC 8, the built-in
 ## Before a long build
 
 - Plug the computer in, turn off sleep, and pause automatic updates.
+- **On a Mac,** open a second terminal window and run the command below. It keeps the Mac awake until you close that window. Keep a laptop's lid open.
+
+    ```sh
+    caffeinate -i
+    ```
+
 - Keep the air vents clear. A computer that gets hot slows down.
 - Close other programs. A key needs about 0.6 GB of free memory.
-- For a GPU build, run the tool directly on Linux or Windows. The GPU does not work in Docker or WSL2.
+- For a GPU build, run the tool directly on Linux, Windows or macOS. The GPU does not work in Docker or WSL2.
 - Making several keys? See [how to share the work](multiple-validators.md#share-the-work-between-graphics-cards-or-computers).
 
 **Back to [Step 4: Make your keys](generate-keys.md)**

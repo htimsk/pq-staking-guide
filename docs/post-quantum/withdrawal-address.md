@@ -88,6 +88,60 @@ This uses the finished **v1.4.0** release.
     Set-Location .\ethstaker_deposit-cli-f5bb1fa-windows-amd64
     ```
 
+=== "Mac"
+
+    ```sh
+    mkdir -p ~/withdrawal
+    ```
+
+    ```sh
+    cd ~/withdrawal
+    ```
+
+    See which chip your Mac has:
+
+    ```sh
+    uname -m
+    ```
+
+    `arm64` means **Apple silicon** (M1 or newer). `x86_64` means **Intel**. Pick the matching tab:
+
+    === "Apple silicon"
+
+        ```sh
+        curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v1.4.0/ethstaker_deposit-cli-f5bb1fa-darwin-arm64.tar.gz
+        ```
+
+        ```sh
+        curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v1.4.0/ethstaker_deposit-cli-f5bb1fa-darwin-arm64.tar.gz.sha256
+        ```
+
+    === "Intel Mac"
+
+        ```sh
+        curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v1.4.0/ethstaker_deposit-cli-f5bb1fa-darwin-amd64.tar.gz
+        ```
+
+        ```sh
+        curl -LO https://github.com/ethstaker/ethstaker-deposit-cli/releases/download/v1.4.0/ethstaker_deposit-cli-f5bb1fa-darwin-amd64.tar.gz.sha256
+        ```
+
+    Check it. You should see `OK`:
+
+    ```sh
+    echo "$(cat ethstaker_deposit-cli-f5bb1fa-darwin-*.sha256)  $(ls ethstaker_deposit-cli-f5bb1fa-darwin-*.tar.gz)" | shasum -a 256 -c
+    ```
+
+    ```sh
+    tar xzf ethstaker_deposit-cli-f5bb1fa-darwin-*.tar.gz
+    ```
+
+    ```sh
+    cd ethstaker_deposit-cli-f5bb1fa-darwin-*/
+    ```
+
+    If your Mac blocks the program, see [Step 3](install.md#unpack-it).
+
 ## 2. Go offline and make the change file
 
 From [beaconcha.in](https://beaconcha.in), write down your **validator number** and its full **withdrawal credentials**. Then disconnect from the internet and run:
@@ -102,6 +156,12 @@ From [beaconcha.in](https://beaconcha.in), write down your **validator number** 
 
     ```powershell
     .\deposit.exe generate-bls-to-execution-change --chain mainnet
+    ```
+
+=== "Mac"
+
+    ```sh
+    ./deposit generate-bls-to-execution-change --chain mainnet
     ```
 
 It asks for your mnemonic, your key's index (`0` for the first), your validator number, your current withdrawal credentials and your new address.
