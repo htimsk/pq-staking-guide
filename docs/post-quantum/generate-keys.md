@@ -64,6 +64,8 @@ One command makes your PQ key **and** the registration file. This page covers **
     .\deposit.exe pq-registration --chain hoodi
     ```
 
+**Practicing on the computer that runs your validator?** [Limit the threads](speed.md#on-your-node) first, so your node is not slowed down.
+
 For more on speed, see [Get the best leanXMSS key generation speed](speed.md).
 
 ??? tip "Connected over SSH? Use `tmux` so a lost connection does not stop it"

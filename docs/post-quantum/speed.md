@@ -68,10 +68,46 @@ Look for the name of your graphics under **Devices**. If you see only `llvmpipe`
 
 A GPU build also leaves the processor almost free. In our test on a laptop, it used **less than half of one CPU core**.
 
-!!! warning "Can I build keys on my node?"
-    **For practice on Hoodi, yes.** With `--use-gpu`, your node keeps nearly all of its CPU. Without it, the tool runs at the lowest priority, so your node goes first.
+## Practicing on a computer that is validating { #on-your-node }
 
-    **For mainnet, use another computer that is offline.** Your node is always online, so it is a risky place to type your mnemonic.
+!!! danger "Practice only"
+    **Make your mainnet keys on another computer that is offline.** Your node is always online, so it is a risky place to type your mnemonic. On your node, use only a throwaway mnemonic.
+
+The tool already runs at the lowest priority, so your node should go first. To be safer, also limit it to **half of your threads**. This leaves room for your node and makes less heat.
+
+**1. See how many threads you have:**
+
+=== "Linux"
+
+    ```sh
+    nproc
+    ```
+
+=== "Windows"
+
+    ```powershell
+    $env:NUMBER_OF_PROCESSORS
+    ```
+
+**2. Start the tool with half that number.** For example, if you have 8 threads, use `4`:
+
+=== "Linux"
+
+    ```sh
+    ./deposit pq-registration --chain hoodi --max-threads 4
+    ```
+
+=== "Windows"
+
+    ```powershell
+    .\deposit.exe pq-registration --chain hoodi --max-threads 4
+    ```
+
+**3. Watch your validator.** If it starts to miss attestations, or the computer gets too hot, stop the tool with **Ctrl+C**. You then have to start that key again from the beginning.
+
+Half the threads does not mean half the speed. On a NUC 8, a key takes about **10.6 hours** with 4 threads, and about **10 hours** with all 8.
+
+With a graphics card, use `--use-gpu` instead of `--max-threads`. The processor then stays almost free.
 
 ## One core or all cores?
 
@@ -84,7 +120,7 @@ A GPU build also leaves the processor almost free. In our test on a laptop, it u
 | 4 to 6 | 4.3 h (4 threads) | 12 h (6 threads) |
 | 1 | 16 h | 60 h |
 
-Use fewer only if you need the computer for something else. This uses 4 threads:
+Use fewer only if you need the computer for something else, such as [running your node](#on-your-node). This uses 4 threads:
 
 === "Linux"
 
