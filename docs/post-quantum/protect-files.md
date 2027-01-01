@@ -15,7 +15,7 @@
 
 Someone could then fake your validator's signature at that leaf, and might be able to get it slashed. The rest of the key and your mnemonic stay secret. See the tool's [leaf reuse page](https://github.com/ethstaker/ethstaker-deposit-cli/blob/main/docs/src/leanxmss_leaf_reuse.md) for the details.
 
-![Four-panel cartoon: my key has 4.3 billion one-time signatures. So you will never use one twice, right? You imported the signing protection file, right?](img/meme-leaf.svg){ width="560" }
+![Four-panel meme: My leanXMSS key has 4.3 billion one-time signatures. So you will never use one twice, right? No answer. You imported the signing protection file, right?](img/meme-leaf.jpg){ width="500" }
 
 ![Safe: one key in one validator client, which tracks the used leaves. Danger: two copies of a key can use the same leaf.](img/one-leaf.svg)
 
