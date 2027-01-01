@@ -1,6 +1,38 @@
 # Background: what is changing
 
-Izar changes more than your keys. This page explains two things to know before you start: the new validator sizes, and why your withdrawal address is **not** protected yet.
+A short introduction: why this is happening, what the new signatures are, and what else changes for you at Izar. You can skip it and go straight to [Step 1](withdrawal-address.md).
+
+## Why are we doing this?
+
+Your validator signs with a **BLS** key, which is built on elliptic curves. Two things threaten that kind of math:
+
+- **AI, the nearer risk.** AI is helping researchers find better attacks on elliptic curves. The "pairing" curves behind BLS look the most exposed.
+- **Quantum computers, the later risk.** A large enough one would break elliptic curves completely.
+
+Nobody has publicly broken a validator's key. Ethereum wants to switch **before** anyone can, and validators go first. See [Why the hurry?](faq.md#why-the-hurry) for the sources.
+
+## What is a leanXMSS signature?
+
+**leanXMSS** is the new kind of validator signature. It uses only **hashes**: one-way scrambling that is easy to do and, as far as anyone knows, practically impossible to undo. There is no elliptic curve to attack.
+
+The catch is that each secret can sign only **once**. So one leanXMSS key is really about **4.3 billion one-time keys**, called **leaves**, joined in a tree:
+
+![A leanXMSS key is a tree. One secret seed from your mnemonic creates about 4.3 billion leaves. Each leaf signs one message, once. The leaves are hashed together in pairs up to one root, which is the public key you register.](img/leanxmss-tree.svg)
+
+| | BLS (today) | leanXMSS (from Izar) |
+| --- | --- | --- |
+| Built on | Elliptic curves | Hashes |
+| Time to make a key | Instant | Minutes to days |
+| Signature size | 96 bytes | About 2,300 bytes |
+| How many times it can sign | No limit | About 4.3 billion, once per leaf |
+| Must remember what it signed? | Only to avoid slashing | **Yes, always** |
+
+What this means for you:
+
+- **Making a key is slow,** because your computer has to work out all 4.3 billion leaves. You do it once.
+- **Your mnemonic can rebuild the key.** The same mnemonic and index always give the same key.
+- **Your mnemonic cannot rebuild the list of used leaves.** That list is in the [signing protection file](protect-files.md). Never restore an old copy, and never run one key in two places.
+- **You will not run out.** One key has enough leaves for thousands of years.
 
 ## New validator sizes
 
@@ -42,6 +74,17 @@ For example, you merge three validators into one with 96 ETH:
 - **Payouts that suit you.** You can merge and still receive regular rewards ([EIP-8148](https://eips.ethereum.org/EIPS/eip-8148)).
 
 Both are drafts, planned for Izar.
+
+## You will attest less often
+
+Because PQ signatures are so large, not every validator can vote in every epoch. Izar's draft design, called **PQ Orbit**, has the largest validators vote every epoch. Everyone else takes turns at random.
+
+- **A home validator would attest about once every 2 to 3 days,** instead of every 6.4 minutes. That is an estimate from today's number of validators. Merging a few validators does not change this: today you would need about 1,900 ETH in one validator to vote every epoch.
+- **Your average rewards should stay about the same,** but they go up and down more.
+- **Each miss costs much more.** One missed attestation would cost about as much as missing 2 to 3 days does today. Keep your node online all the time, even when it seems to have nothing to do.
+- **You still propose blocks** as often as before.
+
+This is still a draft ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)), and it is meant to be temporary.
 
 ## Your withdrawal address is not post-quantum yet
 
