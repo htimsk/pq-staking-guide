@@ -52,7 +52,13 @@ Look for the name of your graphics under **Devices**. If you see only `llvmpipe`
     sudo usermod -aG render $USER
     ```
 
-    Log out and back in, then run `vulkaninfo --summary` again.
+    Use the new permission right away in this terminal window:
+
+    ```sh
+    newgrp render
+    ```
+
+    Then run `vulkaninfo --summary` again. Other windows get the permission after you log out and back in.
 
 ## GPU or CPU?
 

@@ -196,11 +196,13 @@ Skip this if you will use only the CPU. Not sure what you have? Start with the f
     sudo usermod -aG render $USER
     ```
 
-    **Log out and back in.** Over SSH, disconnect and connect again. Then go back to the tool's folder:
+    Use the new permission right away, without logging out:
 
     ```sh
-    cd ~/pq-keys/ethstaker_deposit-cli-1006268-linux-amd64
+    newgrp render
     ```
+
+    You stay in the same folder. This works only in **this terminal window**. Other windows get the permission after you log out and back in.
 
     **4. Check that it works.** Install the test program:
 
@@ -223,7 +225,7 @@ Skip this if you will use only the CPU. Not sure what you have? Start with the f
         groups
         ```
 
-        If it is missing, do part 3 again, then log out and back in. If it still does not work, restart the computer.
+        If it is missing, do part 3 again. If it still does not work, restart the computer.
 
     ??? question "My NVIDIA card is not in the list"
         - Restart the computer, especially after a driver update.
