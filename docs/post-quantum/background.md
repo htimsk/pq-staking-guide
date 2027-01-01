@@ -19,6 +19,14 @@ The catch is that each secret can sign only **once**. So one leanXMSS key is rea
 
 ![A leanXMSS key is a tree. One secret seed from your mnemonic creates about 4.3 billion leaves. Each leaf signs one message, once. The leaves are hashed together in pairs up to one root, which is the public key you register.](img/leanxmss-tree.svg)
 
+### Key or signature? { #key-or-signature }
+
+They are easy to mix up:
+
+- **A key for each validator.** The tool makes a separate leanXMSS key for each of your validators, all from the same mnemonic.
+- **You register the public key.** It is the root of the tree (the "Merkle root"). Developers call it a **commitment**, because it locks in all of the key's one-time keys without showing them.
+- **Signatures come later,** each time your validator signs a message. The only one the tool makes now is the **proof of possession** in your registration, which proves that you hold the key.
+
 | | BLS (today) | leanXMSS (from Izar) |
 | --- | --- | --- |
 | Built on | Elliptic curves | Hashes |

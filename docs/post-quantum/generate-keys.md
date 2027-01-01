@@ -2,6 +2,8 @@
 
 One command makes your PQ key **and** the registration file. This page covers **one validator**. For more, see [Several validators](multiple-validators.md).
 
+You are making a **key**, not signatures. What you register is its public half. [What is the difference?](background.md#key-or-signature)
+
 ![The mnemonic stays on the offline computer. The registration file goes to your everyday computer. The key, its cache files and its signing protection file go together to one validator client.](img/offline-online.svg)
 
 ## Before you start
