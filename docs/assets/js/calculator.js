@@ -15,10 +15,10 @@
       ["AMD Ryzen 7 7700X", 102],
       ["Laptop, Intel Core i7-13700H", 384],
       ["NUC 14, Core Ultra 7 155H", 462],
+      ["NUC 10, Core i7-10710U", 506],
       ["NUC 8, Core i5-8259U", 600],
     ]],
     ["Rough guesses, not measured (CPU)", [
-      ["NUC 10, Core i7 with 6 cores", 480],
       ["NUC 7, Core i5 with 2 cores", 1200],
       ["Intel N100 mini PC", 1200],
       ["Raspberry Pi 5", 6336],
