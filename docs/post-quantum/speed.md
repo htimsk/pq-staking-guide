@@ -45,6 +45,15 @@ vulkaninfo --summary
 
 Look for the name of your graphics under **Devices**. If you see only `llvmpipe`, that is your processor standing in for a graphics card, and your real one is not working yet.
 
+??? tip "It says `Permission denied` for `/dev/dri/renderD128`"
+    Your user is not allowed to use the graphics yet. Add it to the `render` group:
+
+    ```sh
+    sudo usermod -aG render $USER
+    ```
+
+    Log out and back in, then run `vulkaninfo --summary` again.
+
 ## GPU or CPU?
 
 **Use a GPU if you can.** A good graphics card takes minutes per key, and a CPU takes hours.
