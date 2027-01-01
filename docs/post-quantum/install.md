@@ -170,29 +170,60 @@ You should see `version 2.0.0-dev`.
 
 ## Set up your graphics card
 
-Skip this if you will use only the CPU.
+Skip this if you will use only the CPU. Not sure what you have? Start with the first command.
 
 === "Linux"
 
-    **NVIDIA:** the tool needs the Vulkan part of the driver. A desktop usually has it already. To check, install the test program (Ubuntu or Debian):
+    These commands are for Ubuntu and Debian.
+
+    **1. See which graphics you have:**
+
+    ```sh
+    lspci | grep -Ei 'vga|3d|display'
+    ```
+
+    See [what the result means](speed.md#do-i-have-a-graphics-card).
+
+    **2. AMD or Intel only:** install the driver. Skip this for NVIDIA.
+
+    ```sh
+    sudo apt install mesa-vulkan-drivers
+    ```
+
+    **3. AMD or Intel only:** allow your user to use the graphics.
+
+    ```sh
+    sudo usermod -aG render $USER
+    ```
+
+    **Log out and back in.** Over SSH, disconnect and connect again. Then go back to the tool's folder:
+
+    ```sh
+    cd ~/pq-keys/ethstaker_deposit-cli-1006268-linux-amd64
+    ```
+
+    **4. Check that it works.** Install the test program:
 
     ```sh
     sudo apt install vulkan-tools
     ```
 
-    List your graphics cards:
+    Then run it:
 
     ```sh
     vulkaninfo --summary
     ```
 
-    Your card's name should be in the list. `llvmpipe` is not a graphics card.
+    Look under **Devices**, near the end. Your graphics should be listed by name. It is fine if `llvmpipe` is listed too: that is your processor, not a graphics card.
 
-    **AMD or Intel:** install the driver:
+    ??? question "I see only `llvmpipe`, or `Permission denied`"
+        Your user still cannot use the graphics. Run this, and check that `render` is in the list:
 
-    ```sh
-    sudo apt install mesa-vulkan-drivers
-    ```
+        ```sh
+        groups
+        ```
+
+        If it is missing, do part 3 again, then log out and back in. If it still does not work, restart the computer.
 
     ??? question "My NVIDIA card is not in the list"
         - Restart the computer, especially after a driver update.

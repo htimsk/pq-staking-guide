@@ -31,6 +31,11 @@ One command makes your PQ key **and** the registration file. This page covers **
 
 ## Practice on Hoodi
 
+!!! note "You do not have to let it finish"
+    Keys from today's practice version will not work, even on Hoodi. Once you have seen the questions and the time estimate, you can stop it with **Ctrl+C**.
+
+**Not sure whether to use your graphics or your processor?** Use the command **without** `--use-gpu` first. After the questions, the tool times both and shows you the two estimates. If the graphics is clearly faster, press **Ctrl+C** and start again with `--use-gpu`. Older built-in graphics, such as in a NUC 8, can be slower than the processor.
+
 === "Linux"
 
     **With a graphics card:**
@@ -59,7 +64,28 @@ One command makes your PQ key **and** the registration file. This page covers **
     .\deposit.exe pq-registration --chain hoodi
     ```
 
-Not sure which one to use? See [Get the best leanXMSS key generation speed](speed.md).
+For more on speed, see [Get the best leanXMSS key generation speed](speed.md).
+
+??? tip "Connected over SSH? Use `tmux` so a lost connection does not stop it"
+    This is for practice on Linux. Make mainnet keys on an offline computer, not over SSH.
+
+    Install it:
+
+    ```sh
+    sudo apt install tmux
+    ```
+
+    Start a session, then run the tool inside it:
+
+    ```sh
+    tmux new -s pqkeys
+    ```
+
+    To leave it running, press **Ctrl+B**, then **D**. To come back later:
+
+    ```sh
+    tmux attach -t pqkeys
+    ```
 
 ## Answer the questions
 
