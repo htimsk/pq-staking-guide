@@ -82,8 +82,8 @@ See [Background: what is changing](background.md) for examples.
 | NUC 10 mini PC, Core i7 with 6 cores, CPU only † | 8 h | 3.3 days | 3 |
 | NUC 7 mini PC, Core i5 with 2 cores, CPU only † | 20 h | 8 days | 1 |
 | Intel N100 mini PC, CPU only † | 20 h | 8 days | 1 |
-| Raspberry Pi 5 † | 2 to 3 days | 3 to 4 weeks | Less than 1 |
-| Raspberry Pi 4 † | 4 to 7 days | 6 to 10 weeks | Less than 1 |
+| Raspberry Pi 5 † | 4 to 5 days | 6 weeks | Less than 1 |
+| Raspberry Pi 4 † | 10 days | 3 months | Less than 1 |
 
 \* Measured in December 2026 with an earlier version of the tool, which used the graphics card differently. Times with the current version may differ. Your other parts matter too: the 4090 probably won here because it was in a computer with a faster processor.
 

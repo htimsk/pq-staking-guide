@@ -5,7 +5,7 @@ You will install **ethstaker-deposit-cli**, the program that makes the keys. Pic
 Every command has a **copy button** at the right of its box. Run the commands one at a time, in order.
 
 !!! danger "This version is for practice only"
-    `v2.0.0-dev` is a test version. **Keys made with it will not match the final version**, because the way keys are made has changed since. Use it on Hoodi to learn the steps, then throw those keys away.
+    `v2.0.0-dev` is a test version. **Keys made with it will not work, not even on Hoodi**, because the key format has changed since. Use it only to learn how to make keys, then throw those keys away. To practice registering on Hoodi, wait for the next version.
 
     For mainnet, wait for the final release on the [releases page](https://github.com/ethstaker/ethstaker-deposit-cli/releases). This page will be updated.
 

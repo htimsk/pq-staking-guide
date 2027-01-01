@@ -13,7 +13,9 @@
 | 2 | **Weakened.** Forging a signature is very expensive, but possible for a large attacker |
 | 3 or more | **Forging becomes cheap:** about a month on one computer for three, and hours for four |
 
-Someone could then fake your validator's signature at that leaf, and might be able to get it slashed. The rest of the key and your mnemonic stay secret. See the tool's [leaf reuse page](https://github.com/ethstaker/ethstaker-deposit-cli/blob/main/docs/src/leanxmss_leaf_reuse.md) for the details.
+Someone could then fake your validator's signature at that leaf, and might be able to get it slashed. The rest of the key and your mnemonic stay secret.
+
+**If this happens before Izar, stop using that key, make a new one with a different key index, and register it in time.** In the current draft, you cannot change a key after Izar, so you would have to exit. See the tool's [leaf reuse page](https://github.com/ethstaker/ethstaker-deposit-cli/blob/main/docs/src/leanxmss_leaf_reuse.md) for the details.
 
 ![Four-panel meme: My leanXMSS key has 4.3 billion one-time signatures. So you will never use one twice, right? No answer. You imported the signing protection file, right?](img/meme-leaf.jpg){ width="500" }
 

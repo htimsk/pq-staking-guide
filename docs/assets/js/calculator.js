@@ -20,8 +20,8 @@
       ["NUC 10, Core i7 with 6 cores", 480],
       ["NUC 7, Core i5 with 2 cores", 1200],
       ["Intel N100 mini PC", 1200],
-      ["Raspberry Pi 5", 4320],
-      ["Raspberry Pi 4", 10080],
+      ["Raspberry Pi 5", 6336],
+      ["Raspberry Pi 4", 14400],
     ]],
   ];
   const TARGET = new Date(2027, 0, 24, 23, 59); // January 24, 2027, local time
