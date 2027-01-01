@@ -8,6 +8,43 @@ The tool already picks good settings, so most people have **one choice to make: 
 | Has only graphics built into the processor | Let the tool compare, see [below](#gpu-or-cpu) |
 | Has no usable graphics | Use the CPU, with all its cores |
 
+## Do I have a graphics card?
+
+=== "Linux"
+
+    ```sh
+    lspci | grep -Ei 'vga|3d|display'
+    ```
+
+=== "Windows"
+
+    Run this in PowerShell:
+
+    ```powershell
+    Get-CimInstance Win32_VideoController | Select-Object Name
+    ```
+
+| You see | What you have |
+| --- | --- |
+| Only Intel **UHD**, **Iris** or **Iris Xe** | Built-in graphics, no separate card |
+| **NVIDIA** | A separate graphics card |
+| Intel **Arc** | A separate card, or the built-in graphics of a newer processor such as the one in a NUC 14 |
+| AMD **Radeon** | Could be either. Look up the model name |
+
+Two results usually mean that you have built-in graphics **and** a separate card.
+
+**On Linux, also check that the driver works.** The tool needs a driver that supports Vulkan. On Ubuntu or Debian:
+
+```sh
+sudo apt install vulkan-tools
+```
+
+```sh
+vulkaninfo --summary
+```
+
+Look for the name of your graphics under **Devices**. If you see only `llvmpipe`, that is your processor standing in for a graphics card, and your real one is not working yet.
+
 ## GPU or CPU?
 
 **Use a GPU if you can.** A good graphics card takes minutes per key, and a CPU takes hours.
