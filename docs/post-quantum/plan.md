@@ -102,7 +102,7 @@ See [Background: what is changing](background.md) for examples.
 
     Count only the validators you **register**. Validators you merge need no key. Then leave at least a few spare days before the [target date](../index.md#when-does-it-happen), because a build that is interrupted loses the key it was working on.
 
-![Cartoon: a skeleton waits at a computer that is 7% done with key 1 of 10](img/meme-cpu.svg){ width="560" }
+![Meme: a skeleton sits at an office computer. I dont need a GPU. Ten keys on a NUC later.](img/meme-cpu.jpg){ width="560" }
 
 The tool measures your computer and shows its own estimate before it starts.
 
