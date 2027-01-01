@@ -7,6 +7,7 @@
       ["NVIDIA RTX 5090", 6.5],
       ["NVIDIA DGX Spark", 17],
       ["NUC 14, Intel Arc graphics", 86],
+      ["NUC 8, Intel Iris Plus 655 graphics", 1379],
       ["Laptop, Intel Iris Xe graphics", 273],
     ]],
     ["Processor only (CPU, all cores)", [

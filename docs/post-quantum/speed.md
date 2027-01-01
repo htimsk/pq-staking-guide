@@ -148,9 +148,9 @@ We have times for only three computers of this kind:
 | --- | --- | --- |
 | NUC 14, Core Ultra 7 155H with Arc graphics (library's docs) | **1.4 h** | 7.7 h |
 | Laptop, Core i7-13700H with Iris Xe graphics (our test) | **4.6 h** | 6.4 h |
-| NUC 8, Core i5-8259U with Iris Plus 655 graphics (our test) | 17 h, with an earlier version of the tool | **10 h** |
+| NUC 8, Core i5-8259U with Iris Plus 655 graphics (our test) | 23 h | **10 h** |
 
-The NUC 8 graphics time is from a full key. The others are estimates worked out from smaller builds. For guesses about other old or small computers, see [the time table](plan.md#choose-a-computer).
+These are estimates worked out from smaller builds. **On the NUC 8, the built-in graphics take more than twice as long as the processor,** so leave out `--use-gpu` there. For guesses about other old or small computers, see [the time table](plan.md#choose-a-computer).
 
 ## Before a long build
 

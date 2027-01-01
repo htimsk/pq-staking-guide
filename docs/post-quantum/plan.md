@@ -79,6 +79,7 @@ See [Background: what is changing](background.md) for examples.
 | Laptop, Intel Core i7-13700H, CPU only (our short test) | 6.4 h | 2.7 days | 3 |
 | NUC 14 mini PC, CPU only (library's docs) | 7.7 h | 3.2 days | 3 |
 | NUC 8 mini PC, Core i5-8259U, CPU only (our short test) | 10 h | 4.2 days | 2 |
+| NUC 8 mini PC, built-in Intel Iris Plus 655 graphics (our short test) | 23 h | 9.6 days | 1 |
 | NUC 10 mini PC, Core i7 with 6 cores, CPU only † | 8 h | 3.3 days | 3 |
 | NUC 7 mini PC, Core i5 with 2 cores, CPU only † | 20 h | 8 days | 1 |
 | Intel N100 mini PC, CPU only † | 20 h | 8 days | 1 |
