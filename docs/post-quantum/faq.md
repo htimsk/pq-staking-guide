@@ -25,6 +25,26 @@ Quantum computers are still a future risk. AI-assisted attacks on elliptic curve
 ??? question "Do my BLS keys stop working?"
     Not until Izar. Keep your validator running as normal until then.
 
+## Files and registering
+
+??? question "Which files must I keep secret, and which one do I send?"
+    | What | How to treat it | Where it goes |
+    | --- | --- | --- |
+    | Your mnemonic | **Top secret.** On paper or metal only | Nowhere. It stays offline |
+    | `keystore-m_5326_….json` | **Secret, like a private key.** Keep its password separately | Your validator client |
+    | `signing_protection-….json` | Not secret, but **guard it just as carefully.** A changed or old copy can weaken your key | Your validator client |
+    | `….xmsscache`, `….vrfcache` | Not secret | Your validator client |
+    | `pq_registration_data-….json` | **Public.** It holds no private key | The registration contract |
+    | `batch.json` | Not secret | Only the key tool reads it |
+
+    See [Protect your files](protect-files.md).
+
+??? question "What does the registration contract receive?"
+    Your validator's public key, your new PQ public key, a second public value, your sweep threshold, and a signature that proves you hold the PQ key. The tool packs these for you. See [What you are sending](register.md#what-you-are-sending).
+
+??? question "My transaction succeeded. Am I registered?"
+    **Not always.** The network can ignore a request even though your wallet says "success", for example if it came from the wrong address. See [Check that it worked](register.md#check-that-it-worked).
+
 ## Signatures
 
 ??? question "How many times can a PQ key sign?"

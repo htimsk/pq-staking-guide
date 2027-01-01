@@ -16,6 +16,22 @@ You now send the registration from your withdrawal address. This part happens on
 
 The registration itself is free. You pay only gas. **If anything asks you to send ETH with it, stop.**
 
+## What you are sending
+
+You send **one file only**: `pq_registration_data-….json`. It is public and holds no private key. Inside it, a field called `calldata` already holds everything the contract needs, so **you never type these fields yourself**.
+
+| Field | Size | What it is |
+| --- | --- | --- |
+| `bls_pubkey` | 48 bytes | The validator you are registering |
+| `xmss_pubkey` | 40 bytes | Your new PQ public key |
+| `vrf_root` | 40 bytes | A second public value, made along with your key |
+| `sweep_threshold` | 2 bytes | Your payout level in whole ETH. `0` means the default |
+| `signature` | 2,264 bytes | Proof that you hold the PQ key. Making it used up one leaf |
+
+A **merge** is smaller. It holds only the public keys of the validator you merge away and the one you keep.
+
+This comes from the draft of [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483) and could still change.
+
 ## Send it
 
 *Coming once the contract is deployed.* [Staker Console](https://hoodi-console.ethstaker.cc/) says that you will be able to submit your registration file there soon.
@@ -29,7 +45,18 @@ The registration itself is free. You pay only gas. **If anything asks you to sen
 
 ## Check that it worked
 
-**A successful transaction does not prove that you are registered.** The network can still ignore a request, for example if it came from the wrong address.
+!!! danger "Your wallet can say 'success' when you are not registered"
+    The transaction goes through, but the network **ignores** your request, if:
+
+    - It did not come from your validator's **withdrawal address**.
+    - Your validator still starts with `0x00`.
+    - Your validator's deposit is still waiting, or your validator has started to exit.
+    - The same PQ key is already registered to another validator.
+    - It is a merge, and the validator you keep is not active, or was not registered first.
+
+    The network does not try again. Fix the problem, then send it again while there is still plenty of time. An exit that has started cannot be undone.
+
+The transaction **fails** if you send ETH with it, if the data is damaged or incomplete, or if registration has closed.
 
 Check that your validator shows as registered on the **beacon chain**. The network only starts to process requests at the Heze upgrade, so this may take until after that.
 
